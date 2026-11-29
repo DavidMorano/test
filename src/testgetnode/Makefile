@@ -57,16 +57,16 @@ DEPS_PI=
 DEPS= getnodedomain.o
 
 OBJ00= testgetnode_main.o
-OBJ01= prognamevar.o
-OBJ02= getnodedomain.o
-OBJ03= ucent.o ucget.o storeitem.o
+OBJ01= getnodedomain.o
+OBJ02= ucent.o ucget.o storeitem.o
+OBJ03= findnode.o
 
 OBJ04= 
 OBJ05= 
 OBJ06= 
 OBJ07= 
 
-OBJA= obj00.o obj01.o obj02.o obj03.o
+OBJA= obj00.o obj01.o obj02.o
 OBJB= obj04.o obj05.o obj06.o obj07.o
 OBJC= 
 OBJD= 
@@ -257,5 +257,13 @@ logfile.dir:
 prognamevar.o:		prognamevar.cc		prognamevar.hh
 userinfo.o:		userinfo.cc		userinfo.h
 getnodedomain.o:	getnodedomain.cc	getnodedomain.h
+
+# FINDNODE
+findnode.o:		findnode0.o findnode1.o
+
+findnode0.o:		findnode.ccm				findnode.hh
+	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+
+findnode1.o:		findnode1.cc findnode0.o		findnode.hh
 
 
