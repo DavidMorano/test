@@ -50,16 +50,17 @@ struct cmdpair {
 } ; /* enf struct */
 
 constexpr cmdpair	pairs[] = {
-	{ _SC_CLK_TCK,		"CLKTCK" },
-	{ _SC_LINE_MAX,		"LINEMAX" },
-	{ _SC_LINK_MAX,		"LINKMAX" },
-	{ _SC_SYMLOOP_MAX,	"SYMLOOPMAX" },
-	{ _SC_NAME_MAX,		"MAXNAMELEN" },
-	{ _SC_PATH_MAX,		"MAXPATHLEN" },
-	{ _SC_TZNAME_MAX,	"TZNAMEMAX" },
-	{ _SC_TZABBR_MAX,	"TZABBRMAX" },
-	{ _SC_ZONEINFO_MAX,	"ZONEINFOMAX" },
-	{ _SC_UTMPENT_SIZE_MAX,	"UTMPENTMAX" }
+	{ _SC_CLK_TCK,		"CLKTCK"	},
+	{ _SC_LINE_MAX,		"LINEMAX"	},
+	{ _SC_LINK_MAX,		"LINKMAX"	},
+	{ _SC_SYMLOOP_MAX,	"SYMLOOPMAX"	},
+	{ _SC_NAME_MAX,		"MAXNAMELEN"	},
+	{ _SC_PATH_MAX,		"MAXPATHLEN"	},
+	{ _SC_TZNAME_MAX,	"TZNAMEMAX"	},
+	{ _SC_TZABBR_MAX,	"TZABBRMAX"	},
+	{ _SC_ZONEINFO_MAX,	"ZONEINFOMAX"	},
+	{ _SC_UTMPENT_SIZE_MAX,	"UTMPENTMAX"	},
+	{ _SC_HOSTNAME_MAX,	"MAXHOSYNAME"	}
 } ; /* end array */
 
 static bufsizevar	maxlinelen(bufsize_ml) ;
