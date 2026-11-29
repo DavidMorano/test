@@ -28,8 +28,6 @@
 #include	<envstandards.h>	/* MUST be ordered first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cinttypes>		/* CSTD */
-#include	<cstring>		/* C++STD */
 #include	<new>			/* C++STD */
 #include	<initializer_list>	/* C++STD */
 #include	<utility>		/* C++STD */
@@ -95,7 +93,7 @@ int main(int,con mainv,con mainv) {
 	    cout << "ch=" << ºch << eol ;
 	}
 	{
-	    cchar	*ßthere = "xx-there" ;
+	    ccharp ßthere = "xx-there" ;
 	    cout << ßthere << eol ;
 	}
 	{
