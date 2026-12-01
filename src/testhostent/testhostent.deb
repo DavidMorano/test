@@ -1,4 +1,0 @@
-main: ent pn=testhostent rs=3
-load: ent ×
-load: ret rs=32
-main: ret rs=0
