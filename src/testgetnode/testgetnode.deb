@@ -1,49 +1,51 @@
 main: starting pn=testgetnode rs=3
 getnodedomain: ent
+try_start: ent
+try_start: drlen=255
+try_start: ret rs=255
 getnode: ent
 getnode: req node
-try_initnode: ent
-try_initvarnode: ent
-try_initvarnode: ret rs=0
-try_initnode: mid1 rs=0 sp=(null)
-try_initnode: mid2 rs=0 sp=rcc
-try_initnode: mid2 go sl=-1 sp=rcc
-try_initnode: mid2 go ss=rcc
-try_initnode: mid2 res ss=rcc
-try_initnode: mid2 nrbuf=rcc
-try_initnode: mid3 rs=3
-try_initnode: ret rs=3
+try_nodeinit: ent
+try_envnodeinit: ent
+try_envnodeinit: ret rs=0
+try_nodeinit: mid1 rs=0 sp=(null)
+try_unameinit: ent
+try_unameinit: nodesys=rcc.local
+try_unameinit: nodereg=rcc
+try_unameinit: ret rs=0
+try_nodeinit: mid2 rs=0 sp=rcc.local
+try_nodeinit: ret rs=3
 getnode: ret rs=0
 getdomain: ent
 getdomain: req domain
-getdomain: try i=0
-try_vardomain: ent
-try_vardomain: ret rs=0 len=0
-getdomain: try i=1
-getdomain: try i=2
-getdomain: try i=3
-try_uname: ent
-try_uname: node=»rcc«
-try_uname: ret rs=0 len=0
-getdomain: try i=4
-try_gethost: ent
-try_gethost: mid1 rs=0
-try_gethost: mid2 bef nn=rcc rs=8192
-try_gethost: mid2 alias-bef in rs=0
-try_gethost: mid2 for-bef rs=0
-try_gethost: mid2 for-test-bef h_aliases=0x7fe458009c04
-try_gethost: mid2 for-test-bef h_aliases[0]=0x0
-try_gethost: mid2 for-test-alias=(null)
-try_gethost: mid2 for-test-aft
-try_gethost: mid2 for-aft rs=0
-try_gethost: mid2 alias-aft rs=0
-try_gethost: mid2 get-aft rs=0
-try_gethost: ret rs=0 len=0
-getdomain: try i=5
-getdomain: try i=6
-try_guess: ent
-try_guess: ret rs=13 len=13
+ºenvdomain: ent
+ºenvdomain: ret rs=0 len=0
+try_envnodeinit: ent
+try_envnodeinit: ret rs=0
+ºuname: ent
+try_unameinit: ent
+try_unameinit: ret rs=0
+ºuname: unode=»rcc.local«
+ºuname: udomain=local
+ºuname: ret rs=0 len=0
+ºhostname: ent
+ºhostname: ret rs=0 len=0
+ºgethost: ent
+try_nodeinit: ent
+try_nodeinit: ret rs=0
+ºgethost: ret rs=0 len=0
+ºguess: ent
+ºguess: ret rs=0 len=0
+ºhostsdom: ent
+ºhostsdom: nrbuf=rcc
+ºhostsdom: find() rs=13 drbuf=rightcore.com
+ºhostsdom: ret rs=0 len=13
 getdomain: mid rs=13 dn=rightcore.com
 getdomain: ret rs=13
+try_finix: ent
+try_finix: mid1 rs=0
+try_finix: mid2 rs=0
+try_finix: mid3 rs=0
+try_finix: ret rs=0
 getnodedomain: ret rs=0
 main: ret ex=0 rs=0
