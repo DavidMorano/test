@@ -1,8 +1,8 @@
-/* teststrncmp SUPPORT */
+/* testcmpstrn SUPPORT */
 /* charset=ISO8859-1 */
 /* lang=C99 */
 
-/* test the |strncmp(3c)| subroutine */
+/* test the |cmpstrn(3c)| subroutine */
 /* version %I% last-modified %G% */
 
 
@@ -21,14 +21,21 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstdio>		/* CSTD */
-#include	<cstring>		/* CSTD |strncmp(3c)| */
+#include	<cstring>		/* CSTD |cmpstrn(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
 import libutil ;			/* |lenstr(3u)| */
+
+
+/* exported variables */
+
+
+/* exported subroutines */
 
 int main(int argc,con mainv,con mainv) {
 	int		rs = SR_OK ;
@@ -39,16 +46,24 @@ int main(int argc,con mainv,con mainv) {
 	    cchar	*sp = "goodbye-" ;
 	    int		sl = lenstr(sp) ;
 	    {
-	        rc = strncmp(s2,sp,sl) ;
-	        printf("strncmp: rc=%d\n",rc) ;
+	        rc = cmpstrn(s2,sp,sl) ;
+	        printf("cmpstrn: rc=%d\n",rc) ;
 	    }
 	    {
-	        rc = strcmp(s2,sp) ;
-	        printf("strcmp: rc=%d rc=\\x%02X\n",rc,rc) ;
+	        rc = cmpstrw(s2,sp,sl) ;
+	        printf("cmpstrw: rc=%d\n",rc) ;
 	    }
 	    {
-	        rc = strncmp(s2,sp,20) ;
-	        printf("strncmp: rc=%d\n",rc) ;
+	        rc = cmpstr(s2,sp) ;
+	        printf("cmpstr: rc=%d rc=\\x%02X\n",rc,rc) ;
+	    }
+	    {
+	        rc = cmpstrn(s2,sp,20) ;
+	        printf("cmpstrn: rc=%d\n",rc) ;
+	    }
+	    {
+	        rc = cmpstrw(sp,s2,sl) ;
+	        printf("cmpstrw: rc=%d\n",rc) ;
 	    }
 	} /* end block */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
