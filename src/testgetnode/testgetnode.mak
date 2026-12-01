@@ -35,7 +35,7 @@ DEFS +=
 
 INCS += testgetnode.h
 
-MODS +=
+MODS += findnode.o
 
 LIBS= -luo -lu -lf
 
@@ -66,7 +66,7 @@ OBJ05=
 OBJ06= 
 OBJ07= 
 
-OBJA= obj00.o obj01.o obj02.o
+OBJA= obj00.o obj01.o obj02.o obj03.o
 OBJB= obj04.o obj05.o obj06.o obj07.o
 OBJC= 
 OBJD= 
@@ -219,7 +219,7 @@ obj_im1.o:		$(OBJ_IM1)
 
 obj_im.o:		$(OBJ_IM)
 
-testgetnode_main.o:	testgetnode_main.cc			$(DEPS)	$(INCS)
+testgetnode_main.o:	testgetnode_main.cc		$(MODS)	$(DEPS)	$(INCS)
 
 # LIBUC
 realname.o:		realname.dir
@@ -260,6 +260,7 @@ getnodedomain.o:	getnodedomain.cc	getnodedomain.h
 
 # FINDNODE
 findnode.o:		findnode0.o findnode1.o
+	$(LD) -r $(LDFLAGS) -o $@ $^
 
 findnode0.o:		findnode.ccm				findnode.hh
 	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
