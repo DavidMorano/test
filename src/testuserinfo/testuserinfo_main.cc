@@ -31,8 +31,10 @@
 #include	<unistd.h>		/* POSIX® */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
+#include	<string>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<strnul.hh>		/* LIBU */
 #include	<mapex.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<libdebug.h>		/* LIBDEBUG */
@@ -42,14 +44,16 @@
 #include	"testuserinfo.h"
 #include	"userinfo.h"
 
+#pragma		GCC dependency		"mod/libutil.ccm"
 #pragma		GCC dependency		"mod/deb.ccm"
 
+import libutil ;			/* |lenstr(3u)| */
 import deb ;				/* debugging */
 
 //* local defines */
 
 #ifndef	CF_DEBUG
-#define	CF_DEBUG	1		/* run-time debug print-outs */
+#define	CF_DEBUG	0		/* run-time debug print-outs */
 #endif
 
 #ifndef	LINEBUFLEN
@@ -152,6 +156,7 @@ cbool			f_debug		= CF_DEBUG ;
 
 int main(int argc,con mainv argv,con mainv envv) {
     	prognamevar	pn(argc,argv,envv) ;
+	cnullptr	np{} ;
 	int		ex = EX_OK ;
 	int		rs = SR_OK ;
 	int		rs1 ;
@@ -164,36 +169,46 @@ int main(int argc,con mainv argv,con mainv envv) {
 		DEBPRINTF("deb fd=%d\n",rs1) ;
 	    } /* end if (DEBOPEN) */
 	if (rs >= 0) {
-	    userinfo u ;
-	    if ((rs = userinfo_start(&u,nullptr)) >= 0) {
+	    if (userinfo u ; (rs = userinfo_start(&u,np)) >= 0) {
+		strnul	sver ;
+		cint maxcol = (COLUMNS - 20) ;
 	        DEBUGPRINTF("userinfo_start() rs=%d\n",rs) ;
+		ccp verstr = u.version ;
+		int verlen = -1 ;
+		if (int cl = lenstr(verstr) ; cl > maxcol) {
+		    verlen = maxcol ;
+		} /* end if (length restriction) */
+		sver(verstr,verlen) ;
 		{
 		    printf("userinfo() rs=%d\n",rs) ;
-		    printf("pid=%u\n",	u.pid) ;
-		    printf("ruid=%u\n",	u.ruid) ;
-		    printf("rgid=%u\n",	u.rgid) ;
+		    printf("pid=%u\n",		u.pid) ;
+		    printf("ruid=%u\n",		u.ruid) ;
+		    printf("rgid=%u\n",		u.rgid) ;
 		    printf("pwuid=%u\n",	u.pwuid) ;
 		    printf("pwgid=%u\n",	u.pwgid) ;
+		    printf("sysname=%s\n",	u.sysname) ;
+		    printf("release=%s\n",	u.release) ;
+		    printf("version=%s\n",	ccp(sver)) ;
+		    printf("machine=%s\n",	u.machine) ;
+		    printf("nodename=%s\n",	u.nodename) ;
 		    printf("username=%s\n",	u.username) ;
 		    printf("password=%s\n",	u.password) ;
 		    printf("shell=%s\n",	u.shell) ;
-		    printf("organization=%s\n",u.organization) ;
+		    printf("organization=%s\n",	u.organization) ;
 		    printf("account=%s\n",	u.account) ;
 		    printf("prbin=%s\n",	u.prbin) ;
 		    printf("printer=%s\n",	u.printer) ;
-		    printf("gecosname=%s\n",u.gecosname) ;
-		    printf("homedname=%s\n",u.homedname) ;
+		    printf("gecosname=%s\n",	u.gecosname) ;
+		    printf("homedname=%s\n",	u.homedname) ;
 		    printf("realname=%s\n",	u.realname) ;
 		    printf("mailname=%s\n",	u.mailname) ;
-		    printf("name=%s\n",	u.name) ;
+		    printf("name=%s\n",		u.name) ;
 		    printf("fullname=%s\n",	u.fullname) ;
-		    printf("sysname=%s\n",	u.sysname) ;
-		    printf("nodename=%s\n",	u.nodename) ;
-		    printf("domainname=%s\n",u.domainname) ;
 		    printf("groupname=%s\n",	u.groupname) ;
 		    printf("projname=%s\n",	u.projname) ;
-		    printf("tz=%s\n",	u.tz) ;
-		    printf("md=%s\n",	u.md) ;
+		    printf("domainname=%s\n",	u.domainname) ;
+		    printf("tz=%s\n",		u.tz) ;
+		    printf("md=%s\n",		u.md) ;
 		    printf("wstation=%s\n",	u.wstation) ;
 		    printf("logid=%s\n",	u.logid) ;
 		} /* end block */
