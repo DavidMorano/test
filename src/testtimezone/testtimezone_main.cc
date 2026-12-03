@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 (conformance reviewed) */
 
-/* the getitng the time-zone */
+/* getting the time-zone name and other information */
 /* version %I% last-modified %G% */
 
 #define	CF_DEBUG	1		/* debugging */
@@ -47,14 +47,14 @@
 #include	<localmisc.h>		/* LIBU */
 #include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 
-#pragma		GCC dependency		"mod/ulibval.ccm"
+#pragma		GCC dependency		"mod/ulibvals.ccm"
 
 import ulibvals ;			/* |ulibval(3u)| */
 
 /* local defines */
 
-#ifndef	VARDEBUGFILE
-#define	VARDEBUGFILE	"TESTTIMEZONE_DEBUGFILE"
+#ifndef	VARDFN
+#define	VARDFN		"TESTTIMEZONE_DFN"
 #endif
 
 
@@ -76,6 +76,12 @@ using libuc::mem ;			/* variable */
 
 /* local structures */
 
+namespace {
+    struct vars {
+	int	maxtzname ;
+    } ; /* end struct (vars) */
+} /* end namespace */
+
 
 /* forward references */
 
@@ -92,6 +98,7 @@ local int libtzname	() noex ;
 
 /* local variables */
 
+static vars	var ;
 cbool		f_debug		= CF_DEBUG ;
 
 
@@ -101,16 +108,17 @@ cbool		f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int main(int,con mainv,con mainv envv) {
-    	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
-	if (cchar *cp = getourenv(envv,VARDEBUGFILE) ; cp) {
-	    rs = DEBUGOPEN(cp) ;
+    	int		rs = SR_OK ;
+	if (cchar *cp = getourenv(envv,VARDFN)) {
+	    if ((rs = DEBUGOPEN(cp)) >= 0) {
+		DEBUGPRINTF("prepare rs=%d\n", rs) ;
+	    }
 	} /* end if (getenver) */
-	DEBUGPRINTF("prepare rs=%d\n", rs) ;
 	if (rs >= 0) {
 	    if (static cint rsm = ulibval.maxtzname ; (rs = rsm) >= 0) {
-		cint maxtzname = rsm ;
-	        DEBUGPRINTF("beg maxtzname=%d\n", rs) ;
+		var.maxtzname = rsm ;
+	        DEBUGPRINTF("beg maxtzname=%d\n",rs) ;
 	        printf("maxtzname=%d\n",rs) ;
     	        if (rs >= 0) rs = libtypes() ;
     	        if (rs >= 0) rs = libchrono() ;
@@ -147,7 +155,7 @@ local int libtypes() noex {
 local int libchrono() noex {
     	int		rs = SR_OK ;
     try {
-	cauto tzp = std::chrono::current_zone() ; // may throw
+	cauto tzp = std::chrono::current_zone() ;	/* may throw */
         cauto now = std::chrono::system_clock::now() ;
         const std::chrono::zoned_time cur_time(tzp,now) ; /* <- variable */
         cout << "cur_time=" << cur_time << eol ;
@@ -166,7 +174,7 @@ local int libchrono() noex {
 		    cout << " " << roff << eol ;
 	            cout << "  save=" << info.save ;
 		    cout << " " << rsav << eol ;
-		}
+		} /* end */
 	        {
 	            cout << "save=  " << info.save << eol ;
 	            cauto rsav = s_sav.count() ;
@@ -174,14 +182,14 @@ local int libchrono() noex {
 		        cint wsav = conv<int>(rsav) ;
 		        printf("wsav=%d\n",wsav) ;
 		    }
-	        }
-	    }
+	        } /* end */
+	    } /* end */
 	    cout << "abbr=  " << info.abbrev << eol ;
 	} /* end block */
     } catch (const std::runtime_error& ex) {
 	rs = SR_IO ;
-        std::cerr << ex.what() << '\n';
-    }
+        std::cerr << ex.what() << eol ;
+    } /* end if (error) */
     return rs ;
 } /* end subroutine (libchrono) */
 
@@ -255,13 +263,16 @@ local int libtimezone() noex {
 
 local int libtzname() noex {	
     	cnothrow	nt{} ;
-    	cint		rlen = maxtzname ;
+    	cint		rlen = var.maxtzname ;
     	int		rs = SR_NOMEM ;
 	DEBUGPRINTF("ent\n") ;
 	if (char *rbuf = new(nt) char [rlen + 1] ; rbuf) {
 	    DEBUGPRINTF("rlen=%d -> u_tzname\n",rlen) ;
 	    if ((rs = u_tzname(rbuf,rlen)) >= 0) {
-	        printf("tzname=%s\n",rbuf) ;
+	        printf("u_tzname() rs=%d tzname=%s\n",rs,rbuf) ;
+		if ((rs = u_tzabbr(rbuf,rlen)) >= 0) {
+	            printf("u_tzabbr() rs=%d tzabbr=%s\n",rs,rbuf) ;
+		} /* end if (u_tzabbr) */
 	    } /* end if (u_tzname) */
 	    delete [] rbuf ;
 	} /* end if (m-a-f) */
