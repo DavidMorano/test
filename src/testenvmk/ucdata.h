@@ -43,14 +43,14 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 
-#include	<ucnproj.h>
 #include	<ucclustername.h>
+#include	<ucinfo.h>
+#include	<ucinproj.h>
 #include	<ucprogdata.h>
 #include	<ucproguser.h>
 #include	<ucuserattr.h>
-#include	<ucinfo.h>
 
 
 #endif /* UCDATA_INCLUDE */
 
-uid
+
