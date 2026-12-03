@@ -61,17 +61,18 @@ OBJ01= prognamevar.o
 OBJ02= userinfo.o
 OBJ03= realname.o mkrealname.o mkmailname.o
 
-OBJ04= 
+OBJ04= getnodedomain.o ucdata.o
 OBJ05= 
 OBJ06= 
 OBJ07= 
 
 OBJA= obj00.o obj01.o obj02.o obj03.o
-OBJB= obj04.o obj05.o obj06.o obj07.o
+OBJB= obj04.o
+#OBJB= obj04.o obj05.o obj06.o obj07.o
 OBJC= 
 OBJD= 
 
-OBJ= obja.o 
+OBJ= obja.o objb.o
 
 OBJ_INFO= $(OBJ_PA) $(OBJ_PR) $(OBJ_IM)
 
@@ -182,6 +183,19 @@ obj03.o:		$(OBJ03)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
 
+obj04.o:		$(OBJ04)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj05.o:		$(OBJ05)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj06.o:		$(OBJ06)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+obj07.o:		$(OBJ07)
+	$(LD) -r $(LDFLAGS) -o $@ $^
+
+
 obja.o:			$(OBJA)
 	$(LD) -r $(LDFLAGS) -o $@ $^
 
@@ -220,13 +234,19 @@ obj_im1.o:		$(OBJ_IM1)
 obj_im.o:		$(OBJ_IM)
 
 testuserinfo_main.o:	testuserinfo_main.cc			$(DEPS)	$(INCS)
+getnodedomain.o:	getnodedomain.cc	getnodedomain.h
+
+# LIBUC
+ucdata.o:		ucdata.dir
+ucdata.dir:
+	makesubdir $@
 
 # LIBUC
 realname.o:		realname.dir
 realname.dir:
 	makesubdir $@
 
-# LINPROG
+# LIBPROG
 proginfo.o:		proginfo.dir
 proginfo.dir:
 	makesubdir $@
