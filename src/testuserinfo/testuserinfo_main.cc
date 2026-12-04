@@ -216,6 +216,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 		if (rs >= 0) rs = rs1 ;
 	    } /* end if (userinfo) */
 	} /* end if (ok) */
+	printf("winner rs=%d\n",rs) ;
 	if ((ex == EX_OK) && (rs < 0)) {
 	    ex = mapex(mapexs,rs) ;
 	} /* end if (error) */
