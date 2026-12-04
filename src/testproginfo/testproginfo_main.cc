@@ -36,8 +36,8 @@
 #include	<usyscalls.h>		/* LIBU */
 #include	<mapex.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU |COLUMNS| + |DECBUFLEN| */
-#include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 #include	<dprint.hh>		/* LIBU |DPRINTF(3u)| */
+#include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 
 import proginfo ;
 import testproginfo_info ;
@@ -143,6 +143,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	if ((ex == EX_OK) && (rs < 0)) {
 	    ex = mapex(mapexs,rs) ;
 	} /* end if (error) */
+	printf("winner rs=%d\n",rs) ;
 	DEBUGPRINTF("ret ex=%d rs=%d\n",ex,rs) ;
 	DEBUGCLOSE ;
 	return ex ;
@@ -180,4 +181,5 @@ local int mi_uinfo(maininfo *mip) noex {
 	} /* end if (non-null) */
 	return rs ;
 } /* end subroutine (mi_uinfo) */
+
 
