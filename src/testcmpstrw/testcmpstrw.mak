@@ -237,7 +237,7 @@ ucget.dir:
 	makesubdir $@
 
 storeitem.o:		storeitem.cc		storeitem.h
-cmpstrw.o:		cmpstrw.cc	cmpstrw.h
+cmpstrw.o:		cmpstrw.cc		cmpstrw.h
 
 # LIBPROG
 proginfo.o:		proginfo.dir
