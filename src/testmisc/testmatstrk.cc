@@ -33,7 +33,8 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<umatx.h>		/* LIBU */
-#include	<localmisc.h>		/* LIBU */
+#include	<strnul.hh>		/* LIBU */
+#include	<localmisc.h>		/* LIBU |COLUMNS| */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -66,6 +67,8 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* local variables */
 
+cint		maxcol		= (COLUMNS - 20) ;
+
 
 /* exported variables */
 
@@ -80,7 +83,10 @@ int main(int argc,con mainv argv,con mainv envv) {
 		ccharp sstr = argv[ai] ;
 		printf("sstr=%s\n",sstr) ;
 		if (int idx = matstrk(envv,sstr) ; idx >= 0) {
-		    printf("mat %s\n",envv[idx]) ;
+		    ccp valp = envv[idx] ;
+		    if (strnul es(valp,maxcol) ; es.fok) {
+		        printf("mat %s\n",ccp(es)) ;
+		    }
 		} else {
 		    printf("mat-no\n") ;
 		} /* end if (matstrk) */
