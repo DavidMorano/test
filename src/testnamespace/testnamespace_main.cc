@@ -51,7 +51,7 @@ using std::cout ;
 namespace nsext {
     extern void extone() noex ;
     extern void exttwo() noex ;
-}
+} /* end namespace */
 
 
 /* external variables */
@@ -64,14 +64,14 @@ namespace nsext {
 
 local void subone() {
     cout << "outer::subone" << eol ;
-}
+} /* end subroutine */
 
 namespace nsone {
     local void subone() noex ;
     local void subtwo() noex ;
     local inline void subthree() noex {
 	subone() ;
-    }
+    } /* end subroutine */
 } /* end namespace (nsone) */
 
 
@@ -117,10 +117,10 @@ int main(int,con mainv,con mainv) {
 namespace nsone {
     local void subone() noex {
 	cout << "inner::subone\n" ;
-    } 
+    }  /* end */
     local void subtwo() noex {
 	subone() ;
-    } 
+    }  /* end */
 } /* end namespace (nsone) */
 
 
