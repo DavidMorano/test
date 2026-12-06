@@ -15,6 +15,11 @@
 
 /* Copyright © 2000 David A­D­ Morano.  All rights reserved. */
 
+/*******************************************************************************
+
+
+*******************************************************************************/
+
 #include	<envstandards.h>	/* ordered first to configure */
 #include	<sys/types.h>		/* POSIX® */
 #include	<sys/time.h>		/* POSIX® */
@@ -40,8 +45,8 @@ import libutil ;			/* |lenstr(3u)| */
 
 int main(int argc,con mainv argv,con mainv envv) {
     	prognamevar	pn(argc,argv,envv) ;
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	printf("pn=%s\n",ccp(pn)) ;
 	{
 	    int		rc ;
