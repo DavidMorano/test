@@ -21,7 +21,7 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstdio>		/* CSTD */
-#include	<cstring>		/* CSTD |cmpstrn(3c)| */
+#include	<cstring>		/* CSTD |strncmp(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
@@ -45,6 +45,14 @@ int main(int argc,con mainv,con mainv) {
 	    cchar	*s2 = "goodbye-apple" ;
 	    cchar	*sp = "goodbye-" ;
 	    int		sl = lenstr(sp) ;
+	    {
+		rc = strcmp("","") ;
+	        printf("strcmp: rc=%d\n",rc) ;
+	    }
+	    {
+		rc = strncmp("","",0) ;
+	        printf("strncmp: rc=%d\n",rc) ;
+	    }
 	    {
 	        rc = cmpstrn(s2,sp,sl) ;
 	        printf("cmpstrn: rc=%d\n",rc) ;
