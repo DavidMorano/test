@@ -81,8 +81,8 @@ cbool		f_debug		= CF_DEBUG ;
 int main(int argc,con mainv argv,con mainv envv) {
     	prognamevar	pn(argc,argv,envv) ;
 	cnullptr	np{} ;
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	printf("pn=%s\n",ccp(pn)) ;
 	if (argc > 1) {
 	    for (int ai = 1 ; ai < argc ; ai += 1) {
@@ -93,8 +93,6 @@ int main(int argc,con mainv argv,con mainv envv) {
 		    if (cmpstrkn(ep,sstr,n) == 0) {
 			strnul es(ep,maxcols) ;
 		        printf("cmp %s\n",ccp(es)) ;
-		    } else {
-		        printf("cmp-no\n") ;
 		    } /* end if (cmpstrkn) */
 		} /* end if (envv) */
 	    } /* end for */
