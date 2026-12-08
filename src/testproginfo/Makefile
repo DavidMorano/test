@@ -38,7 +38,7 @@ INCS += testproginfo.h
 MODS += testproginfo.o
 
 # LIBB (BFILE)  is used within PROGINFO
-LIBS= -lb -luo -lu -lf
+LIBS= -lprog -lb -luo -lu -lf
 
 
 OBJ_PR= testproginfo_info0.o
@@ -58,18 +58,17 @@ DEPS_PI= proginfo.o
 DEPS= testproginfo_info.o proginfo.o
 
 OBJ00= testproginfo_main.o testproginfo_info.o 
-OBJ01= proginfo.o prognamevar.o
+OBJ01= prognamevar.o
 OBJ02= userinfo.o
 OBJ03= logfile.o logzone.o
 
 OBJ04= libdebug.o
-OBJ05= 
+OBJ05= piprhelp.o
 OBJ06= 
 OBJ07= 
 
 OBJA= obj00.o obj01.o obj02.o obj03.o
-OBJB= obj04.o
-#OBJB= obj04.o obj05.o obj06.o obj07.o
+OBJB= obj04.o obj05.o
 OBJC= 
 OBJD= 
 
@@ -243,6 +242,7 @@ testproginfo_info0.o:	testproginfo_info.ccm		$(DEPS_PI)	$(INCS)
 	gxx -c -x c++ -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
 
 testproginfo_info1.o:	testproginfo_info1.cc		$(OBJ_PR)	$(INCS)
+piprhelp.o:		piprhelp.cc			$(DEPS_PI)	$(INCS)
 
 proginfo.o:		proginfo.dir
 proginfo.dir:
