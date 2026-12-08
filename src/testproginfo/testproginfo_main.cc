@@ -59,6 +59,8 @@ import testproginfo_info ;
 
 /* external subroutines */
 
+extern int piprhelp(proginfo *,ccharp,ccharp = nullptr) noex ;
+
 
 /* external variables */
 
@@ -103,7 +105,8 @@ constexpr mapex_map	mapexs[] = {
 	{ 0, 		0		}
 } ; /* end array (mapexs) */
 
-cbool			f_debug = CF_DEBUG ;
+cchar			searchname[]	= "testproginfo" ;
+cbool			f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -177,6 +180,7 @@ local int mi_uinfo(maininfo *mip) noex {
 	    if ((rs = mip->uinfo) >= 0) {
 		printf("nodename=%s\n",mip->nodename) ;
 		printf("username=%s\n",mip->username) ;
+		rs = piprhelp(mip,searchname) ;
 	    } /* end if (uinfo) */
 	} /* end if (non-null) */
 	return rs ;
