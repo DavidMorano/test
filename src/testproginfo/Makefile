@@ -2,7 +2,7 @@
 
 T= testproginfo
 
-ALL= $(T).o
+ALL= $(T).x
 
 
 BINDIR		?= $(REPOROOT)/bin
@@ -38,7 +38,7 @@ INCS += testproginfo.h
 MODS += testproginfo.o
 
 # LIBB (BFILE)  is used within PROGINFO
-LIBS= -lprog -lb -luo -lu -lf
+LIBS= -lprog -lb -ldebug -luo -lu -lf
 
 
 OBJ_PR= testproginfo_info0.o
@@ -60,19 +60,19 @@ DEPS= testproginfo_info.o proginfo.o
 OBJ00= testproginfo_main.o testproginfo_info.o 
 OBJ01= prognamevar.o
 OBJ02= userinfo.o
-OBJ03= logfile.o logzone.o
+OBJ03= logfile.o logzone.o proginfo.o
 
-OBJ04= libdebug.o
-OBJ05= piprhelp.o
-OBJ06= 
-OBJ07= 
+OBJ04=
+OBJ05=
+OBJ06=
+OBJ07=
 
 OBJA= obj00.o obj01.o obj02.o obj03.o
-OBJB= obj04.o obj05.o
+OBJB= obj04.o obj05.o obj06.o obj07.o
 OBJC= 
 OBJD= 
 
-OBJ= obja.o objb.o
+OBJ= obja.o
 
 OBJ_INFO= $(OBJ_PA) $(OBJ_PR) $(OBJ_IM)
 
@@ -261,5 +261,18 @@ libdebug.dir:
 prognamevar.o:		prognamevar.cc	prognamevar.hh
 userinfo.o:		userinfo.cc	userinfo.h
 logzone.o:		logzone.cc	logzone.h
+
+# LIBUC
+buffer.o:		buffer.dir
+buffer.dir:
+	makesubdir $@
+
+# LIBUC
+hdbstr.o:		hdbstr.dir
+hdbstr.dir:
+	makesubdir $@
+
+# LIBUC
+expcook.o:		expcook.cc	expcook.h
 
 
