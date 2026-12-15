@@ -35,14 +35,18 @@ struct multi {
 	int	c ;
 } ; /* end struct */
 
+local int	varinit() noex ;
 local int	mkterms() noexcept ;
 
-static multi	aa = { 1 } ;
+/* local variables */
+
+static int	locvar	= varinit() ;
+static multi	aa	= { 1 } ;
 
 extern "C" {
     local void __attribute__ ((constructor)) init() noexcept {
 	printf("init\n") ;
-    }
+    } /* end */
 } /* end extern (C) */
 
 int main(int argc,con mainv argv,con mainv) {
@@ -57,7 +61,7 @@ int main(int argc,con mainv argv,con mainv) {
 	    if (under) {
 		cout << "under=" << under << eol ;
 	    }
-	    printf("aa.a=%08x aa.b=%08x\n",aa.a,aa.b) ;
+	    printf("aa.a=%d aa.b=%d\n",aa.a,aa.b) ;
 	    {
 		cchar	*pn = getprogname() ;
 		if (pn) {
@@ -71,10 +75,15 @@ int main(int argc,con mainv argv,con mainv) {
 	return ex ;
 } /* end subroutine (main) */
 
+local int varinit() noex {
+	printf("varinit\n") ;
+	return 0 ;
+} /* end subrutine (vrinit) */
+
 extern "C" {
     local void __attribute__ ((destructor)) fini() noexcept {
 	printf("fini\n") ;
-    }
+    } /* end */
 } /* end extern (C) */
 
 local int mkterms() noexcept {
