@@ -1,4 +1,4 @@
-/* testproginfo_info MODULE (module-implementation) */
+/* testproginfo_info1 MODULE (module-implementation) */
 /* charset=ISO8859-1 */
 /* lang=C++20 (conformance reviewed) */
 
@@ -71,10 +71,17 @@ import proginfo ;
 
 /* exported subroutines */
 
+maininfo::maininfo(int ac,con mainv av,con mainv ev) noex {
+	DEBUGPRINTF("CTOR ent\n") ;
+	args	(ac,av,ev) ;
+	start	(this,infomem_start) ;
+	finish	(this,infomem_finish) ;
+	DEBUGPRINTF("CTOR ret\n") ;
+} /* end CTOR */
+
 int maininfo::pstart(mainv prognames) noex {
     	int		rs ;
 	DEBUGPRINTF("maininfo-ent\n") ;
-	DEBUGPRINTF("maininfo-ent pns=%p\n",prognames) ;
 	if (prognames) {
 	DEBUGPRINTF("maininfo-ent pn0=%s\n",prognames[0]) ;
 	}
