@@ -47,17 +47,18 @@ import libutil ;
 using libu::umem ;			/* variable */
 using std::cout ;			/* variable */
 
+cint		nlen = MAXNAMELEN ;
+
 local int dirlist(cchar *name) noex {
 	cnothrow	nt{} ;
     	int		rs = SR_INVALID ;
 	int		rs1 ;
 	if (name[0]) {
-	    cint	nlen = MAXNAMELEN ;
 	    rs = SR_NOMEM ;
 	    if (char *nbuf = new(nt) char[nlen + 1]) {
 	        if (fsdirs dir ; (rs = dir.open(name)) >= 0) {
 		    for (ustat sb ; (rs = dir.read(&sb,nbuf,nlen)) > 0 ; ) {
-			cout << nbuf << eol ;
+			cout << name << '/' << nbuf << eol ;
 		    } /* end while */
 		    rs1 = dir.close ;
 		    if (rs >= 0) rs = rs1 ;
@@ -74,7 +75,7 @@ int main(int argc,con mainv argv,con mainv) {
 	for (int ai = 1 ; (rs >= 0) && (ai < argc) ; ai += 1) {
 	    if (cchar *dirname = argv[ai] ; dirname[0]) {
 		rs = dirlist(dirname) ;
-	    }
+	    } /* end */
 	} /* end for */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
 	    ex = EXIT_FAILURE ;
