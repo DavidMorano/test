@@ -59,8 +59,6 @@ import testproginfo_info ;
 
 /* external subroutines */
 
-extern int piprhelp(proginfo *,ccharp,ccharp = nullptr) noex ;
-
 
 /* external variables */
 
@@ -115,14 +113,14 @@ cbool			f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv envv) {
+	mainv		pns = prognames ;
 	int		ex = EX_OK ;
 	int		rs ;
 	int		rs1 ;
-	mainv		pns = prognames ;
 	if (ccp cp = getourenv(envv,VDFN)) {
 	    rs = DEBUGOPEN(cp) ;
 	    DEBUGPRINTF("ent rs=%d\n",rs) ;
-	} /* end if debugging) */
+	} /* end if (debugging) */
     	if (maininfo mi(argc,argv,envv) ; (rs = mi.start(pns)) >= 0) {
 	    DEBUGPRINTF("maininfo::start() rs=%d\n",rs) ;
 	    if (ccp pn = mi.progname) {
@@ -133,8 +131,8 @@ int main(int argc,con mainv argv,con mainv envv) {
 	            DEBUGPRINTF("pm=%d\n",mi.pm) ;
 		    if ((rs = mi_hello(&mi)) >= 0) {
 			if ((rs = mi.retpid) >= 0) {
-	                DEBUGPRINTF("pid=%d\n",rs) ;
-	                DEBUGPRINTF("pid=%d\n",mi.pid) ;
+	                    DEBUGPRINTF("pid=%d\n",rs) ;
+	                    DEBUGPRINTF("pid=%d\n",mi.pid) ;
 			    rs = mi_uinfo(&mi) ;
 			} /* end if (mi.retpid) */
 		    } /* end if (mi_hello) */
@@ -166,6 +164,9 @@ local int mi_hello(maininfo *mip) noex {
 	        if ((rs = mip->eprint) >= 0) {
 	            if ((rs = mip->eprint("print")) >= 0) {
 		        len += rs ;
+			if (ccharp pdn = mip->progdname) {
+			    printf("progdname=%s\n",pdn) ;
+			}
 		    }
 		}
 	    }
@@ -180,7 +181,7 @@ local int mi_uinfo(maininfo *mip) noex {
 	    if ((rs = mip->uinfo) >= 0) {
 		printf("nodename=%s\n",mip->nodename) ;
 		printf("username=%s\n",mip->username) ;
-		rs = piprhelp(mip,searchname) ;
+		rs = piprinthelp(mip,searchname) ;
 	    } /* end if (uinfo) */
 	} /* end if (non-null) */
 	return rs ;
