@@ -5,7 +5,6 @@
 /* set the "system" variables at boot-up time */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUGS	0		/* non-switchable debug print-outs */
 #define	CF_DEBUG	0		/* switchable at invocation */
 #define	CF_DEBUGMALL	1		/* debug memory allocations */
 #define	CF_HDBSTR	0		/* HDBSTR instead of VARMKS */
@@ -394,7 +393,7 @@ int main(int argc,con mainv argv,con mainv) {
 	    j += 1 ;
 	} /* end for */
 
-#if	CF_DEBUGS || CF_DEBUG
+#if	CF_DEBUG || CF_DEBUG
 	if ((cp = getenv(VARDEBUGFNAME)) == nullptr) {
 	    if ((cp = getenv(VARDEBUGFD1)) == nullptr)
 	        cp = getenv(VARDEBUGFD2) ;
@@ -403,9 +402,9 @@ int main(int argc,con mainv argv,con mainv) {
 	    debugopen(cp) ;
 	}
 	debugprintf("main: starting\n") ;
-#endif /* CF_DEBUGS */
+#endif /* CF_DEBUG */
 
-#if	CF_DEBUGMALL && (CF_DEBUGS || CF_DEBUG)
+#if	CF_DEBUGMALL && (CF_DEBUG || CF_DEBUG)
 	uc_mallset(1) ;
 #endif
 
@@ -1141,7 +1140,7 @@ ret1:
 ret0:
 	proginfo_finish(pip) ;
 
-#if	CF_DEBUGMALL && (CF_DEBUGS || CF_DEBUG)
+#if	CF_DEBUGMALL && (CF_DEBUG || CF_DEBUG)
 	{
 	    int	mo ;
 	    uc_mallout(&mo) ;
@@ -1149,7 +1148,7 @@ ret0:
 	}
 #endif
 
-#if	(CF_DEBUGS || CF_DEBUG)
+#if	(CF_DEBUG || CF_DEBUG)
 	debugclose() ;
 #endif
 
@@ -1584,11 +1583,11 @@ int		cl ;
 	    kl = (tp - cp) ;
 	}
 
-	rs1 = SR_NOTFOUND ;
-	if (lip->f.uniq)
-	    rs1 = hdbstr_fetch(varp,kp,kl,nullptr,nullptr) ;
-
-	if ((rs1 == SR_NOTFOUND) || (! lip->f.uniq)) {
+	rs1 = 0 ;
+	if (lip->f.uniq) {
+	    rs1 = hdbstr_have(varp,kp,kl) ;
+	}
+	if ((rs1 == 0) || (! lip->f.uniq)) {
 	    c += 1 ;
 	    rs = hdbstr_add(varp,kp,kl,vp,vl) ;
 	}
@@ -1792,7 +1791,7 @@ cchar	dbname[] ;
 	        break ;
 	} /* end for */
 
-#if	CF_DEBUG || CF_DEBUGS
+#if	CF_DEBUG
 	if (DEBUGLEVEL(3))
 	    debugprintf("main/procload: loop-after rs=%d\n",rs) ;
 #endif
@@ -2297,7 +2296,7 @@ cchar	dbname[] ;
 	if (rs < 0)
 	    goto ret0 ;
 
-	hdbstr_curbegin(&lip->vars,&cur) ;
+	hdbstr_curbeg(&lip->vars,&cur) ;
 
 	while (hdbstr_curenum(&lip->vars,&cur,&kp,&vp,&vl) >= 0) {
 
@@ -2408,19 +2407,16 @@ cchar	fname[] ;
 #endif
 
 	        if ((kl == 6) && (strncasecmp(WORDEXPORT,kp,kl) == 0)) {
-
 	            kl = field_get(&fsb,fterms,&kp) ;
-
 	        } /* end if (elimination of 'export') */
 
 	        if ((kl > 0) && (! hasweird(kp,kl))) {
 
 	            rs1 = SR_OK ;
-	            if (lip->f.uniq)
-	                rs1 = hdbstr_fetch(varp,kp,kl,nullptr,nullptr) ;
-
-	            if ((rs1 == SR_NOTFOUND) || (! lip->f.uniq)) {
-
+	            if (lip->f.uniq) {
+	                rs1 = hdbstr_have(varp,kp,kl) ;
+		    }
+	            if ((rs1 == 0) || (! lip->f.uniq)) {
 	                vp = vbuf ;
 	                vl = 0 ;
 	                if (fsb.term != '#') {
@@ -2436,18 +2432,13 @@ cchar	fname[] ;
 
 	                    c += 1 ;
 	                    rs = hdbstr_add(varp,kp,kl,vp,vl) ;
-
 	            } /* end if (didn't have it already) */
-
 	        } /* end if (have a variable keyname) */
-
 	        field_finish(&fsb) ;
 	    } /* end if (fields) */
-
 	    if ((rs >= 0) && if_int) rs = SR_INTR ;
 	    if (rs < 0) break ;
 	} /* end while (reading lines) */
-
 	filer_finish(dfp) ;
 
 ret1:
