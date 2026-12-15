@@ -88,11 +88,7 @@ export {
 	friend		maininfo_co ;
 	maininfo_co	start ;
 	maininfo_co	finish ;
-	maininfo(int ac,con mainv av,con mainv ev) noex {
-	    args	(ac,av,ev) ;
-	    start	(this,infomem_start) ;
-	    finish	(this,infomem_finish) ;
-	} ; /* end ctor */
+	maininfo(int,con mainv,con mainv) noex ;
 	operator int	() noex ;
     private:
 	int pstart	(mainv = nullptr) noex ;
