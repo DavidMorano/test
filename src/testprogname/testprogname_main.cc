@@ -41,10 +41,15 @@
 #include	<localmisc.h>		/* LIBU |MAXPATHLEN| */
 
 
+import usysbasic ;			/* |uloadwd(3u)| */
+
 /* local defines */
 
 
 /* local namespaces */
+
+using usys::usys_pathpid ;		/* subroutine */
+using usys::usys_namepid ;		/* subroutine */
 
 
 /* local typedefs */
@@ -83,6 +88,7 @@ int main(int argc,con mainv argv,con mainv envv) {
     	cnothrow	nt{} ;
 	cnullptr	np{} ;
 	con pid_t	ppid = getppid() ;
+	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
 	cchar		*cp = getenv("_") ;
 	printf("ppid=%u\n",ppid) ;
@@ -91,26 +97,26 @@ int main(int argc,con mainv argv,con mainv envv) {
 	} else {
 	    printf("argname=**NA**\n") ;
 	} /* end if (arg-name) */
-	{
+	if (rs >= 0) {
 	    printf("shellunder=%s\n", ((cp != nullptr) ? cp : "")) ;
 	    if (cp) {
-	        if (shellunder sd ; 
-		rs = shellunder_load(&sd,cp) ;
-	        printf("shellunder rs=%d name=%s\n",rs,sd.execname) ;
+	        if (shellunder sd ; (rs = shellunder_load(&sd,cp)) >= 0) {
+	            printf("shellunder rs=%d name=%s\n",rs,sd.execname) ;
+		}
 	    }
 	}
-	{
+	if (rs >= 0) {
 	    printf("prognamevar=%s\n",ccp(progname)) ;
 	}
-	{
+	if (rs >= 0) {
 	    cp = getprogname() ;
 	    printf("getprogname=%s\n", ((cp != nullptr) ? cp : "")) ;
 	}
-	{
+	if (rs >= 0) {
 	    cchar *getcp = getexecname() ;
 	    printf("getexecname=%s\n",getcp) ;
 	}
-	{
+	if (rs >= 0) {
 	    if (char *pbuf = new(nt) char[plen + 1]) {
 	        if ((rs = u_progname(pbuf,plen)) >= 0) {
 		    printf("uprogname=%s\n",pbuf) ;
@@ -118,7 +124,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 		delete [] pbuf ;
 	    } /* end if (new-char) */
 	} /* end block */
-	{
+	if (rs >= 0) {
 	    if (char *ebuf = new(nt) char[elen + 1]) {
 	        if ((rs = u_execname(ebuf,elen)) >= 0) {
 		    printf("uexecname=%s\n",ebuf) ;
@@ -126,14 +132,46 @@ int main(int argc,con mainv argv,con mainv envv) {
 		delete [] ebuf ;
 	    } /* end if (new-char) */
 	} /* end block */
+	if (rs >= 0) {
+	     if (char *pbuf = new(nt) char[maxpath + 1]) {
+		 con pid_t pid = getpid() ;
+		 {
+    	             if ((rs = usys_pathpid(pbuf,plen,pid)) >= 0) {
+	                 printf("usys_pathpid() rs=%d\n",rs) ;
+	                 printf("pbuf=%s\n",pbuf) ;
+    	                 if ((rs = usys_namepid(pbuf,plen,pid)) >= 0) {
+	                     printf("usys_namepid() rs=%d\n",rs) ;
+	                     printf("pbuf=%s\n",pbuf) ;
+		         }
+		     } /* end if */
+		 }
+		 delete [] pbuf ;
+	     } /* end if (m-a-d) */
+	} /* end if (ok) */
 	if (usysflag.darwin) {
-	    if (char *pbuf = new(nt) char[maxpath + 1]) {
-	        size_t	psize = size_t(maxpath) ;
-	        sysctlbyname("kern.procname",pbuf,&psize,np,0uz) ;
-	        printf("procname=%s\n",pbuf) ;
-	        delete [] pbuf ;
-	    } /* end if (new) */
+	    if (rs >= 0) {
+	        if (char *pbuf = new(nt) char[maxpath + 1]) {
+	            size_t psize = size_t(maxpath) ;
+	            sysctlbyname("kern.procname",pbuf,&psize,np,0uz) ;
+	            printf("sys-procname=%s\n",pbuf) ;
+	            delete [] pbuf ;
+	        } /* end if (new) */
+	    } /* end if (ok) */
 	} /* end if (usysflag.darwin) */
+	if (rs >= 0) {
+	    rs = SR_NOMEM ;
+	    if (charp pbuf = new(nt) char[plen + 1]) {
+		if ((rs = uloadwd(pbuf,plen)) >= 0) {
+		    printf("uloadwd() rs=%d\n",rs) ;
+		    printf("pbuf=%s\n",pbuf) ;
+		} /* end if (uloadwd) */
+		delete [] pbuf ;
+	    } /* end if (m-a-f) */
+	} /* end if (ok) */
+	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
+	    ex = EXIT_FAILURE ;
+	} /* end if (error) */
+	return ex ;
 } /* end subroutine (main) */
 
 
