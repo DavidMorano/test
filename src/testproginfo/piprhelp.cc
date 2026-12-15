@@ -5,7 +5,7 @@
 /* print out a help file if we have one */
 /* version %I% last-modified %G% */
 
-#define	CF_DEBUG	1		/* debugging */
+#define	CF_DEBUG	0		/* debugging */
 
 /* revision history:
 
@@ -46,7 +46,6 @@
 #include	<envstandards.h>	/* MUST be first to configure */
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
-#include	<cstring>		/* CSTD */
 #include	<new>			/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -161,7 +160,7 @@ namespace {
 
 /* forward references */
 
-local int	printhelper	(PI *,cc *,cc *,cc *) noex ;
+local int	printfile	(PI *,cc *,cc *,cc *) noex ;
 local int	printproc	(PI *,cc *,cc *,cc *) noex ;
 local int	printout	(PI *,expcook *,cc *) noex ;
 
@@ -173,12 +172,12 @@ local int	vecstr_loadscheds(vecstr *,cchar *,cchar *) noex ;
 constexpr cpcchar	schedule[] = {
 	"%r/%l/%n/%n.%f",
 	"%r/%l/%n/%f",
-	"%r/share/help/%n.%f",
-	"%r/share/help/%n",
-	"/usr/extra/share/help/%n.%f",
-	"/usr/extra/share/help/%n",
-	"%r/%l/help/%n.%f",
-	"%r/%l/help/%n",
+	"%r/share/%h/%n.%f",
+	"%r/share/%h/%n",
+	"/usr/extra/share/%h/%n.%f",
+	"/usr/extra/share/%h/%n",
+	"%r/%l/%h/%n.%f",
+	"%r/%l/%h/%n",
 	"%r/%l/%n.%f",
 	"%r/%n.%f",
 	"%n.%f",
@@ -236,11 +235,11 @@ int piprhelp(PI *pip,cchar *sn,cchar *fn) noex {
 		    if (ccharp pr = pip->rootdname) {
 		        DEBUGPRINTF("pr=%s\n",pr) ;
 	                if (fn[0] != '/') {
-			    DEBUGPRINTF("help abs\n") ;
-		            rs = printhelper(pip,pr,sn,fn) ;
+			    DEBUGPRINTF("help rel\n") ;
+		            rs = printfile(pip,pr,sn,fn) ;
 		            len = rs ;
 		        } else {
-			    DEBUGPRINTF("help rel\n") ;
+			    DEBUGPRINTF("help abs\n") ;
 		            rs = printproc(pip,pr,sn,fn) ;
 		            len = rs ;
 		        } /* end */
@@ -256,19 +255,19 @@ int piprhelp(PI *pip,cchar *sn,cchar *fn) noex {
 
 /* local subroutines */
 
-local int printhelper(PI *pip,cc *pr,cc *sn,cc *fn) noex {
+local int printfile(PI *pip,cc *pr,cc *sn,cc *fn) noex {
     	cnullptr	np{} ;
 	int		rs ;
 	int		rs1 ;
 	int		len = 0 ; /* return-value */
 	if (char *tbuf ; (rs = mem.mp(&tbuf)) >= 0) {
 	    cint	tlen = rs ;
-	    if (strchr(fn,'/') != np) {
+	    if (strochr(fn,'/') != np) {
 	        if ((rs = mkpath(tbuf,pr,fn)) >= 0) {
 	            if ((rs = uc_access(tbuf,R_OK)) >= 0) {
 		        rs = printproc(pip,pr,sn,tbuf) ;
 			len = rs ;
-		    }
+		    } /* end */
 	        } /* end if */
 	    } else {
 		charp rb = tbuf ;
@@ -286,7 +285,7 @@ local int printhelper(PI *pip,cc *pr,cc *sn,cc *fn) noex {
 	    if (rs >= 0) rs = rs1 ;
 	} /* end if (m-a-f) */
 	return (rs >= 0) ? len : rs ;
-} /* end subroutine (printhelper) */
+} /* end subroutine (printfile) */
 
 local int printproc(PI *pip,cc *pr,cc *sn,cc *fn) noex {
 	int		rs ;
@@ -294,12 +293,17 @@ local int printproc(PI *pip,cc *pr,cc *sn,cc *fn) noex {
 	int		wlen = 0 ; /* return-value */
 	DEBUGPRINTF("ent\n") ;
 	if (cooker ck(pr,sn) ; (rs = ck.start) >= 0) {
+	DEBUGPRINTF("mid1 rs=%d\n",rs) ;
 	    if ((rs = ck) >= 0) {
+	DEBUGPRINTF("mid2 rs=%d\n",rs) ;
 	        rs = printout(pip,&ck,fn) ;
 	        wlen += rs ;
+	DEBUGPRINTF("mid3 rs=%d\n",rs) ;
 	    } /* end if (expcook_load) */
+	DEBUGPRINTF("mid4 rs=%d\n",rs) ;
 	    rs1 = ck.finish ;
 	    if (rs >= 0) rs = rs1 ;
+	DEBUGPRINTF("mid5 rs=%d\n",rs) ;
 	} /* end if (expcook) */
 	DEBUGPRINTF("ret rs=%d wlen=%d\n",rs,wlen) ;
 	return (rs >= 0) ? wlen : rs ;
@@ -313,24 +317,36 @@ local int printout(PI *pip,expcook *ecp,cc *fn) noex {
 	if (char *lbuf ; (rs = mem.ml(&lbuf)) >= 0) {
 	    cint	llen = rs ;
 	    cint	elen = (EXPANDMULT * rs) ;
+	DEBUGPRINTF("mid1 rs=%d\n",rs) ;
 	    if (char *ebuf ; (rs = mem.mall((elen+1),&ebuf)) >= 0) {
+	DEBUGPRINTF("mid2 rs=%d\n",rs) ;
 	        if (ucstream hf ; (rs = hf.open(fn,"r",0666)) >= 0) {
+	DEBUGPRINTF("mid3 rs=%d\n",rs) ;
 	            while ((rs = hf.readln(lbuf,llen)) > 0) {
 	                cint len = rmeol(lbuf,rs) ;
-		        if ((rs = ecp->exp(0,ebuf,elen,lbuf,len)) > 0) {
+	DEBUGPRINTF("mid4 rs=%d\n",rs) ;
+		        if ((rs = ecp->exp(0,ebuf,elen,lbuf,len)) >= 0) {
+	DEBUGPRINTF("mid5 rs=%d\n",rs) ;
 			    rs = pip->eprint(ebuf,rs) ;
 	                    wlen += rs ;
+	DEBUGPRINTF("mid6 rs=%d\n",rs) ;
 		        } /* end if (expansion) */
 	                if (rs < 0) break ;
 	            } /* end while */
+	DEBUGPRINTF("mid7 rs=%d\n",rs) ;
 	            rs1 = hf.close ;
 		    if (rs >= 0) rs = rs1 ;
+	DEBUGPRINTF("mid8 rs=%d\n",rs) ;
 	        } /* end if (opened helpfile) */
+	DEBUGPRINTF("mid9 rs=%d\n",rs) ;
 		rs1 = mem.free(ebuf) ;
 		if (rs >= 0) rs = rs1 ;
+	DEBUGPRINTF("mid10 rs=%d\n",rs) ;
 	    } /* end if (m-a-f) */
+	DEBUGPRINTF("mid11 rs=%d\n",rs) ;
 	    rs1 = mem.free(lbuf) ;
 	    if (rs >= 0) rs = rs1 ;
+	DEBUGPRINTF("mid12 rs=%d\n",rs) ;
 	} /* end if (m-a-f) */
 	DEBUGPRINTF("ret rs=%d wlen=%d\n",rs,wlen) ;
 	return (rs >= 0) ? wlen : rs ;
@@ -338,10 +354,12 @@ local int printout(PI *pip,expcook *ecp,cc *fn) noex {
 
 int helper::start(char *b,int l) noex {
 	vecstr		*svp = &svars ;
+	cint		vn = 6 ;
+	cint		vo = 0 ;
 	int		rs ;
 	tbuf = b ;
 	tlen = l ;
-	if ((rs = vecstr_start(svp,6,0)) >= 0) {
+	if ((rs = vecstr_start(svp,vn,vo)) >= 0) {
 	    rs = vecstr_loadscheds(svp,pr,sn) ;
 	} /* end */
 	return rs ;
@@ -360,19 +378,23 @@ int helper::finish() noex {
 
 helper::operator int () noex {
 	int		rs = SR_OK ;
+	DEBUGPRINTF("ent\n") ;
 	for (cauto &m : helpsubs) {
 	    rs = (this->*m)() ;
+	DEBUGPRINTF("sub() rs=%d\n",rs) ;
 	    if (rs < 0) break ;
 	} /* end for */
+	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end method (helper::operator) */
 
 int helper::schedfile() noex {
+    	cnullptr	np{} ;
 	int		rs ;
 	int		rs1 ;
 	int		len = 0 ; /* return-value */
 	if ((rs = mkpath2(tbuf,pr,HELPSCHEDFNAME)) >= 0) ylikely {
-	    if ((rs = perm(tbuf,-1,-1,nullptr,R_OK)) >= 0) {
+	    if ((rs = perm(tbuf,-1,-1,np,R_OK)) >= 0) {
 		cint	vn = 15 ;
 		cint	vo = vecstrm.compact ;
 		vecstr	hs ;
@@ -404,28 +426,46 @@ int helper::sched(mainv spp) noex {
 	vecstr		*svp = &svars ;
 	int		rs ;
 	int		len = 0 ; /* return-value */
+	DEBUGPRINTF("ent\n") ;
 	if ((rs = permsched(spp,svp,tbuf,tlen,fn,R_OK)) >= 0) {
+	    DEBUGPRINTF("permsched() ok rs=%d\n",rs) ;
 	    rs = printproc(pip,pr,sn,tbuf) ;
 	    len = rs ;
+	    DEBUGPRINTF("printproc() rs=%d\n",rs) ;
 	} else if (isNotAccess(rs)) {
+	    DEBUGPRINTF("permsched() er rs=%d\n",rs) ;
 	    rs = SR_OK ;
 	} /* end */
+	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	return (rs >= 0) ? len : rs ;
 } /* end method (helper::sched) */
 
 local int vecstr_loadscheds(vecstr *slp,cchar *pr,cchar *sn) noex {
 	int		rs = SR_OK ;
-	if (pr) {
-	    rs = slp->envadd("r",pr) ;
-	} /* end */
-	if (rs >= 0) {
-	    ccharp w_lib = sysword.w_lib ;
-	    rs = slp->envadd("l",w_lib,-1) ;
-	} /* end if (ok) */
-	if (rs >= 0) {
-	    if (sn == nullptr) sn = "prog" ;
-	    rs = slp->envadd("n",sn) ;
-	} /* end if (ok) */
+	cchar		keys[] = "rlhn" ;
+	char		kbuf[2] = {} ;
+	for (int k, i = 0 ; ((k = keys[i])) ; i += 1) {
+	    ccharp vap = nullptr ;
+	    switch (k) {
+	    case 'r':
+		vap = pr ;
+		break ;
+	    case 'l':
+		vap = sysword.w_lib ;
+		break ;
+	    case 'h':
+		vap = sysword.w_help ;
+		break ;
+	    case 'n':
+		vap = (sn) ? sn : "prog" ;
+		break ;
+	    } /* end switch */
+	    if ((rs >= 0) && vap) {
+		kbuf[0] = char(k) ;
+	        rs = slp->envadd(kbuf,vap) ;
+	    } /* end if */
+	    if (rs < 0) break ;
+	} /* end for */
 	return rs ;
 } /* end subroutine (vecstr_loadscheds) */
 
@@ -433,15 +473,19 @@ cooker::operator int () noex {
 	cint		sz = var.maxcombolen ;
 	int		rs ;
 	int		rs1 ;
+	DEBUGPRINTF("ent\n") ;
 	if (char *nn ; (rs = mem.mall(sz,&nn)) >= 0) ylikely {
 	    char *dn = (nn + (var.maxnodelen + 1)) ;
 	    if ((rs = getnodedomain(nn,dn)) >= 0) ylikely {
 	        if (char *hbuf ; (rs = mem.hostname(&hbuf)) >= 0) ylikely {
 		    cint hlen = rs ;
+	DEBUGPRINTF("-> for-bef rs=%d\n",rs) ;
 		    for (cauto &m : cooksubs) {
 			rs = (this->*m)(nn,dn,hbuf,hlen) ;
+	DEBUGPRINTF("-> for-sub rs=%d\n",rs) ;
 			if (rs < 0) break ;
 		    } /* end for */
+	DEBUGPRINTF("-> for-aft rs=%d\n",rs) ;
 		    rs1 = mem.free(hbuf) ;
 		    if (rs >= 0) rs = rs1 ;
 	        } /* end if (m-a-f) */
@@ -449,6 +493,7 @@ cooker::operator int () noex {
 	    rs1 = mem.free(nn) ;
 	    if (rs >= 0) rs = rs1 ;
 	} /* end if (m-a-f) */
+	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end method (cooker::operator) */
 
@@ -456,10 +501,12 @@ int cooker::load1(ccp nn,ccp dn,char *hbuf,int hlen) noex {
     	int		rs = SR_OK ;
         cchar       *ks = "SNDHPR" ;
         char        kbuf[KBUFLEN+1] = {} ;
+	DEBUGPRINTF("ent\n") ;
         for (int i = 0 ; (rs >= 0) && ks[i] ; i += 1) {
             cint    kch = mkchar(ks[i]) ;
             int     val = -1 ;
             ccharp  vap = nullptr ;
+	    DEBUGPRINTF("k=%c\n",kch) ;
             switch (kch) {
             case 'S':
                 vap = sn ;
@@ -483,11 +530,18 @@ int cooker::load1(ccp nn,ccp dn,char *hbuf,int hlen) noex {
                 val = sfbasename(pr,-1,&vap) ;
                 break ;
             } /* end switch */
+	    DEBUGPRINTF("switch-aft rs=%d\n",rs) ;
             if ((rs >= 0) && vap) {
                 kbuf[0] = char(kch) ;
+		{
+		    strnul va(vap,val) ;
+	            DEBUGPRINTF("va=%s\n",ccp(va)) ;
+		}
                 rs = add(kbuf,vap,val) ;
+	        DEBUGPRINTF("add() rs=%d\n",rs) ;
             } /* end if (ok) */
         } /* end for */
+	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end method (cooker::load1) */
 	            
