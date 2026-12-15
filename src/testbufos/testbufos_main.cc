@@ -22,22 +22,22 @@
 #include	<cstdlib>
 #include	<cstdio>
 #include	<algorithm>		/* |min(3c++)| + |max(3c++)| */
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<usyscalls.h>
-#include	<usupport.h>
-#include	<ulogerror.h>
-#include	<umem.hh>
-#include	<libf.h>		/* |fwrite(3f)| */
-#include	<ascii.h>
-#include	<ccfile.hh>
-#include	<bufos.hh>
-#include	<rmx.h>			/* |rmeol(3uc)| */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU */
+#include	<ulogerror.h>		/* LIBU */
+#include	<umem.hh>		/* LIBU */
+#include	<ascii.h>		/* LIBU */
+#include	<ccfile.hh>		/* LIBU */
+#include	<bufos.hh>		/* LIBUC */
+#include	<rmx.h>			/* LIBUC |rmeol(3uc)| */
 #include	<strnul.hh>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<dprint.hh>		/* LIBU */
 #include	<libdebug.h>		/* LIBDEBUG */
+#include	<libf.h>		/* LIBF |fwrite(3f)| */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -64,7 +64,6 @@ import libutil ;			/* |lenstr(3u)| */
 using std::min ;			/* subroutine-template */
 using std::max ;			/* subroutine-template */
 using libu::umem ;			/* variable */
-using std::nothrow ;			/* constant */
 
 
 /* local typedefs */
@@ -160,14 +159,15 @@ int main(int argc,con mainv argv,con mainv) {
 /* local subroutines */
 
 int maininfo::start() noex {
+    	cnothrow	nt{} ;
     	cnullptr	np{} ;
     	int		rs = SR_NOMEM ;
 	fl.text = f_text ;
 	fl.test = f_debug ;
 	stagelen = STAGELEN ;
-	if ((stagebuf = new(nothrow) char [stagelen + 1]) != np) {
+	if ((stagebuf = new(nt) char [stagelen + 1]) != np) {
 	    flen = BUFLEN ;
-	    if ((fbuf = new(nothrow) char [flen + 1]) != np) {
+	    if ((fbuf = new(nt) char [flen + 1]) != np) {
 	        rs = SR_OK ;
 	    } /* end if (new-char) */
 	    if (rs < 0) {
