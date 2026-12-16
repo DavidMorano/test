@@ -5,6 +5,7 @@
 /* test the |fsdirs(3uc)| object */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	1		/* debugging */
 
 /* revision history:
 
@@ -41,13 +42,23 @@
 #include	<usupport.h>		/* LIBU */
 #include	<fsdirs.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU |MAXNAMELEN| + |eol| */
+#include	<deb.hh>		/* LIBU |DPRINTF(3u)| */
 
-import libutil ;
+#pragma		GCC dependency		"mod/libutil.ccm"
+
+import libutil ;			/* |lenstr(3u)| */
+import deb ;				/* debugging */
+
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	1		/* debugging */
+#endif
 
 using libu::umem ;			/* variable */
 using std::cout ;			/* variable */
 
-cint		nlen = MAXNAMELEN ;
+cint		nlen		= MAXNAMELEN ;
+cbool		f_debug		= CF_DEBUG ;
 
 local int dirlist(cchar *name) noex {
 	cnothrow	nt{} ;
