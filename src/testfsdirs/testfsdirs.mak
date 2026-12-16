@@ -46,7 +46,7 @@ INCS += fsdirs.h
 
 MODS += 
 
-LIBS += -luo -lu
+LIBS += -luo -lu -lf
 
 
 OBJ0= testfsdirs_main.o
