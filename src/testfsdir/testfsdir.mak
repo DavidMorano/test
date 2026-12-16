@@ -46,7 +46,7 @@ INCS += fsdir.h
 
 MODS += 
 
-LIBS += -luo -lu
+LIBS += -luo -lu -lf
 
 
 DEPS= fsdir.o
