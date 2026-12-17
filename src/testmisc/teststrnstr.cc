@@ -1,11 +1,12 @@
 /* teststrnstr SUPPORT */
 /* charset=ISO8859-1 */
-/* lang=C99 */
+/* lang=C++20 */
 
 /* test the |strnstr(3c)| subroutine */
 /* version %I% last-modified %G% */
 
-#define	CF_OURS		1		/* ours or theirs */
+#define	CF_DEBUG	0		/* debugging */
+#define	CF_OURS		0		/* ours or theirs */
 
 /* revision history:
 
@@ -29,6 +30,7 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstdio>		/* CSTD */
+#include	<cstring>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
@@ -39,6 +41,9 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 #ifndef	CF_OURS	
 #define	CF_OURS		1		/* ours or theirs */
 #endif
@@ -52,15 +57,6 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* external subroutines */
 
-extern "C" {
-    extern size_t strlen(ccharp) noex ;
-    extern size_t strnlen(ccharp,size_t) noex ;
-} /* end extern (C) */
-
-extern "C" {
-    extern int	strncmp(ccharp,ccharp,size_t) noex ;
-} /* end extern (C) */
-
 
 /* external variables */
 
@@ -71,34 +67,39 @@ extern "C" {
 /* forward references */
 
 #if	CF_OURS
-char *strnstr(cchar *sp,cchar *ss,size_t n) noex {
+local char *strnstrx(cchar *sp,cchar *ss,size_t n) noex {
     	char		*rp = nullptr ;
-	if (sp && ss) ylikely {
+	if (sp && ss && (n >= 0)) ylikely {
 	    rp = cast_const<charp>(sp) ;
-	    if (csize sslen = strlen(ss) ; sslen > 0) {
-	        if (csize sl = strnlen(sp,n) ; sl >= sslen) {
-		    {
-		        char *ep = rp + (sl - sslen) ;
-		        bool f = false ;
-		        for ( ; rp < ep ; rp += 1) {
-			    f = (strncmp(rp,ss,sslen) == 0) ;
-			    if (f) break ;
-		        } /* end for */
-		        if (! f) rp = nullptr ;
-		    } /* end block */
+	    if (csize sslen = strlen(ss) ; sslen > 0) ylikely {
+		csize nsz = size_t(n) ;
+	        if (csize sl = strnlen(sp,nsz) ; sl >= sslen) ylikely {
+		    char *ep = rp + (sl - sslen) ;
+		    bool f = false ;
+		    for ( ; rp <= ep ; rp += 1) {
+			f = (strncmp(rp,ss,sslen) == 0) ;
+			if (f) break ;
+		    } /* end for */
+		    if (! f) rp = nullptr ;
 	        } else {
 	            rp = nullptr ;
 	        } /* end */
 	    } /* end if (positive) */
 	} /* end if (non-null) */
 	return rp ;
-} /* end subroutine (strnstr) */
+} /* end subroutine (strnstrx) */
 #else
-#include	<cstring>
+local char *strnstrx(cchar *sp,cchar *ss,size_t n) noex {
+    	csize nsz = size_t(n) ;
+    	return strnstr(sp,ss,nsz) ;
+} /* end subroutine */
 #endif /* CF_OURS */
 
 
 /* local variables */
+
+cint		n		= 50 ;
+cbool		f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -116,7 +117,7 @@ int main(int argc,con mainv argv,con mainv) {
 		for (int ai = 2 ; ai < argc ; ai += 1) {
 		    ccharp sstr = argv[ai] ;
 		    printf("sstr=%s\n",sstr) ;
-		    if ((rp = strnstr(tstr,sstr,50))) {
+		    if ((rp = strnstrx(tstr,sstr,n))) {
 		        printf("mat rp=%s\n",rp) ;
 		    } else {
 		        printf("mat-no\n") ;
