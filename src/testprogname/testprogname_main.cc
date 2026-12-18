@@ -19,7 +19,7 @@
 /*******************************************************************************
 
   	Name:
-	testprocname
+	testprogname
 
 	Description:
 	This test program tests the various methods that can
@@ -104,18 +104,18 @@ int main(int argc,con mainv argv,con mainv envv) {
 	            printf("shellunder rs=%d name=%s\n",rs,sd.execname) ;
 		}
 	    }
-	}
+	} /* end if (ok) */
 	if (rs >= 0) {
 	    printf("prognamevar=%s\n",ccp(progname)) ;
-	}
+	} /* end if (ok) */
 	if (rs >= 0) {
 	    cp = getprogname() ;
 	    printf("getprogname=%s\n", ((cp != nullptr) ? cp : "")) ;
-	}
+	} /* end if (ok) */
 	if (rs >= 0) {
 	    cchar *getcp = getexecname() ;
 	    printf("getexecname=%s\n",getcp) ;
-	}
+	} /* end if (ok) */
 	if (rs >= 0) {
 	    if (char *pbuf = new(nt) char[plen + 1]) {
 	        if ((rs = u_progname(pbuf,plen)) >= 0) {
@@ -123,7 +123,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	        }
 		delete [] pbuf ;
 	    } /* end if (new-char) */
-	} /* end block */
+	} /* end if (ok) */
 	if (rs >= 0) {
 	    if (char *ebuf = new(nt) char[elen + 1]) {
 	        if ((rs = u_execname(ebuf,elen)) >= 0) {
@@ -131,7 +131,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	        }
 		delete [] ebuf ;
 	    } /* end if (new-char) */
-	} /* end block */
+	} /* end if (ok) */
 	if (rs >= 0) {
 	     if (char *pbuf = new(nt) char[maxpath + 1]) {
 		 con pid_t pid = getpid() ;
