@@ -66,6 +66,10 @@ local void subone() {
     cout << "outer::subone" << eol ;
 } /* end subroutine */
 
+void extone() noex {
+    cout << "outer::extone " << eol ;
+} 
+
 namespace nsone {
     local void subone() noex ;
     local void subtwo() noex ;
@@ -101,6 +105,9 @@ int main(int,con mainv,con mainv) {
 	    using nsone::subthree ;
 	    subthree() ;
 	} /* end if (ok) */
+	if (rs >= 0) {
+	    extone() ;
+	}
 	if (rs >= 0) {
 	    using nsext::extone ;
 	    extone() ;
