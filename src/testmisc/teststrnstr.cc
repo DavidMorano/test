@@ -98,7 +98,7 @@ local char *strnstrx(cchar *sp,cchar *ss,size_t n) noex {
 
 /* local variables */
 
-cint		n		= 50 ;
+cint		n		= 0 ;
 cbool		f_debug		= CF_DEBUG ;
 
 
@@ -111,7 +111,7 @@ int main(int argc,con mainv argv,con mainv) {
 	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
 	if (argc > 1) {
-	    if (ccharp tstr = argv[1] ; tstr[0]) {
+	    if (ccharp tstr = argv[1]) {
 		charp rp{} ;
 		printf("tstr=%s\n",tstr) ;
 		for (int ai = 2 ; ai < argc ; ai += 1) {
