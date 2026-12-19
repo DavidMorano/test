@@ -41,37 +41,38 @@ int main(int argc,con mainv,con mainv) {
 	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
 	{
+	    int		i = 0 ;
 	    int		rc ;
 	    cchar	*s2 = "goodbye-apple" ;
 	    cchar	*sp = "goodbye-" ;
 	    int		sl = lenstr(sp) ;
 	    {
 		rc = strcmp("","") ;
-	        printf("strcmp: rc=%d\n",rc) ;
+	        printf("%d strcmp: rc=%d\n",i++,rc) ;
 	    }
 	    {
 		rc = strncmp("","",0) ;
-	        printf("strncmp: rc=%d\n",rc) ;
+	        printf("%d strncmp: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrn(s2,sp,sl) ;
-	        printf("cmpstrn: rc=%d\n",rc) ;
+	        printf("%d cmpstrn: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrw(s2,sp,sl) ;
-	        printf("cmpstrw: rc=%d\n",rc) ;
+	        printf("%d cmpstrw: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstr(s2,sp) ;
-	        printf("cmpstr: rc=%d rc=\\x%02X\n",rc,rc) ;
+	        printf("%d cmpstr: rc=%d rc=\\x%02X\n",i++,rc,rc) ;
 	    }
 	    {
 	        rc = cmpstrn(s2,sp,20) ;
-	        printf("cmpstrn: rc=%d\n",rc) ;
+	        printf("%d cmpstrn: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrw(sp,s2,sl) ;
-	        printf("cmpstrw: rc=%d\n",rc) ;
+	        printf("%d cmpstrw: rc=%d\n",i++,rc) ;
 	    }
 	} /* end block */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
