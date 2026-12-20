@@ -17,6 +17,8 @@
 
 /*******************************************************************************
 
+	Description:
+	Test the |cmpstrw(3u)| subroutine.
 
 *******************************************************************************/
 
@@ -49,33 +51,46 @@ int main(int argc,con mainv argv,con mainv envv) {
 	int		rs = SR_OK ;
 	printf("pn=%s\n",ccp(pn)) ;
 	{
+	    int		i = 0 ;
 	    int		rc ;
 	    cchar	*s2 = "goodbye-apple" ;
 	    cchar	*sp = "goodbye-" ;
 	    int		sl = lenstr(sp) ;
 	    {
 	        rc = cmpstrn(s2,sp,sl) ;
-	        printf("cmpstrn: rc=%d\n",rc) ;
+	        printf("%d cmpstrn: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrw(s2,sp,sl) ;
-	        printf("cmpstrw: rc=%d\n",rc) ;
+	        printf("%d cmpstrw: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstr(s2,sp) ;
-	        printf("cmpstr: rc=%d rc=\\x%02X\n",rc,rc) ;
+	        printf("%d cmpstr: rc=%d rc=\\x%02X\n",i++,rc,rc) ;
 	    }
 	    {
 	        rc = cmpstrn(s2,sp,20) ;
-	        printf("cmpstrn: rc=%d\n",rc) ;
+	        printf("%d cmpstrn: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrn(sp,s2,sl) ;
-	        printf("cmpstrn: rc=%d\n",rc) ;
+	        printf("%d cmpstrn: rc=%d\n",i++,rc) ;
 	    }
 	    {
 	        rc = cmpstrw(sp,s2,sl) ;
-	        printf("cmpstrw: rc=%d\n",rc) ;
+	        printf("%d cmpstrw: rc=%d\n",i++,rc) ;
+	    }
+	    {
+		rc = cmpstrw("a","z",1) ;
+	        printf("%d cmpstrw(a-z): rc=%d\n",i++,rc) ;
+	    }
+	    {
+		rc = cmpstrw("a","z",0) ;
+	        printf("%d cmpstrw(zero): rc=%d\n",i++,rc) ;
+	    }
+	    {
+		rc = cmpstrw("","z",0) ;
+	        printf("%d cmpstrw(zero): rc=%d\n",i++,rc) ;
 	    }
 	} /* end block */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
