@@ -32,6 +32,7 @@
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
+#include	<strxsub.h>		/* LIBUC */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -61,10 +62,14 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* forward references */
 
+local int testplain	(int,con mainv) noex ;
+local int testcase	(int,con mainv) noex ;
+
 
 /* local variables */
 
 cbool		f_debug		= CF_DEBUG ;
+cbool		f_disabled	= true ;
 
 
 /* exported variables */
@@ -76,33 +81,74 @@ int main(int argc,con mainv argv,con mainv) {
 	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
 	if (argc > 1) {
-	    if (ccharp tstr = argv[1]) {
-		charp rp{} ;
-		printf("tstr=%s\n",tstr) ;
-		for (int ai = 2 ; ai < argc ; ai += 1) {
-		    ccharp sstr = argv[ai] ;
-		    printf("sstr=%s\n",sstr) ;
-		    {
-		        if ((rp = strosub(tstr,sstr))) {
-		            printf("for mat rp=%s\n",rp) ;
-		        } else {
-		            printf("for mat-no\n") ;
-		        } /* end if (strxsub) */
-		    } /* end block */
-		    {
-		        if ((rp = strrsub(tstr,sstr))) {
-		            printf("bac mat rp=%s\n",rp) ;
-		        } else {
-		            printf("bac mat-no\n") ;
-		        } /* end if (strxsub) */
-		    } /* end block */
-		} /* end for */
-	    } /* end if */
+	    if (rs >= 0) {
+		rs = testplain(argc,argv) ;
+	    }
+	    if ((rs >= 0) && f_disabled) {
+		rs = testcase(argc,argv) ;
+	    }
 	} /* end if (arguments) */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
 	    ex = EXIT_FAILURE ;
 	} /* end if (error) */
 	return ex ;
 } /* end subroutine (main) */
+
+
+/* local subroutines */
+
+local int testplain(int argc,con mainv argv) noex {
+    	int		rs = SR_OK ;
+        if (ccharp tstr = argv[1]) {
+            charp rp{} ;
+            printf("tstr=%s\n",tstr) ;
+            for (int ai = 2 ; ai < argc ; ai += 1) {
+                ccharp sstr = argv[ai] ;
+                printf("sstr=%s\n",sstr) ;
+                {
+                    if ((rp = strosub(tstr,sstr))) {
+                        printf("for mat rp=%s\n",rp) ;
+                    } else {
+                        printf("for mat-no\n") ;
+                    } /* end if (strxsub) */
+                } /* end block */
+                {
+                    if ((rp = strrsub(tstr,sstr))) {
+                        printf("bac mat rp=%s\n",rp) ;
+                    } else {
+                        printf("bac mat-no\n") ;
+                    } /* end if (strxsub) */
+                } /* end block */
+            } /* end for */
+        } /* end if */
+	return rs ;
+} /* end subroutine (testplain) */
+
+local int testcase(int argc,con mainv argv) noex {
+    	int		rs = SR_OK ;
+	if (ccharp tstr = argv[1]) {
+	    charp rp{} ;
+	    printf("tstr=%s\n",tstr) ;
+	    for (int ai = 2 ; ai < argc ; ai += 1) {
+		ccharp sstr = argv[ai] ;
+		printf("sstr=%s\n",sstr) ;
+		{
+		    if ((rp = strosub(tstr,sstr))) {
+		        printf("for mat rp=%s\n",rp) ;
+		    } else {
+		        printf("for mat-no\n") ;
+		    } /* end if (strxsub) */
+		} /* end block */
+		{
+		    if ((rp = strrsub(tstr,sstr))) {
+		        printf("bac mat rp=%s\n",rp) ;
+		    } else {
+		        printf("bac mat-no\n") ;
+		    } /* end if (strxsub) */
+		} /* end block */
+	    } /* end for */
+	} /* end if */
+	return rs ;
+} /* end subroutine (testcase) */
 
 
