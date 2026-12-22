@@ -19,9 +19,8 @@
 /*******************************************************************************
 
   	Decription:
-	This actually tests our implementation of what will become
-	(eventually) the standard C-language library subroutine
-	(maybe) |strxsub(3c)|.
+	This tests the various |strxsub(3u)| and |strxsub(3uc)|
+	families of subroutines.
 
 *******************************************************************************/
 
@@ -69,7 +68,7 @@ local int testcase	(int,con mainv) noex ;
 /* local variables */
 
 cbool		f_debug		= CF_DEBUG ;
-cbool		f_disabled	= true ;
+cbool		f_case		= true ;
 
 
 /* exported variables */
@@ -84,7 +83,7 @@ int main(int argc,con mainv argv,con mainv) {
 	    if (rs >= 0) {
 		rs = testplain(argc,argv) ;
 	    }
-	    if ((rs >= 0) && f_disabled) {
+	    if ((rs >= 0) && f_case) {
 		rs = testcase(argc,argv) ;
 	    }
 	} /* end if (arguments) */
