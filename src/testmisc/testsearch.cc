@@ -2,7 +2,7 @@
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
-/* test the |search(3c)| subroutine */
+/* test the |search(3c++)| subroutine */
 /* version %I% last-modified %G% */
 
 #define	CF_DEBUG	0		/* debugging */
@@ -21,7 +21,7 @@
   	Decription:
 	This actually tests our implementation of what will become
 	(eventually) the standard C-language library subroutine
-	(maybe) |search(3c)|.
+	(maybe) |search(3c++)|.
 
 *******************************************************************************/
 
@@ -31,7 +31,7 @@
 #include	<cstdio>		/* CSTD */
 #include	<stringview>		/* C++STD */
 #include	<algorithm>		/* C++STD |search(3c++)| */
-#include	<functional>		/* C++STD |boyer_moore_searcher| */
+#include	<functional>		/* C++STD |searcher_boyer_moore| */
 #include	<iostream>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
@@ -43,7 +43,7 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
-#define	bmser				boyer_moore_searcher
+#define	bmser				searcher_boyer_moore
 
 #ifndef	CF_DEBUG
 #define	CF_DEBUG	0		/* debugging */
@@ -60,6 +60,8 @@ using std::cout ;			/* variable */
 
 /* local typedefs */
 
+typedef std::string_view		strview ;
+
 
 /* external subroutines */
 
@@ -75,8 +77,8 @@ using std::cout ;			/* variable */
 
 /* local variables */
 
-static con 	string_view	strgit(".git") ;
-cbool		f_debug		= CF_DEBUG ;
+statcon	strview		strgit		(".git") ;
+cbool			f_debug		= CF_DEBUG ;
 
 
 /* exported variables */
@@ -85,8 +87,8 @@ cbool		f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	if (argc > 1) {
 	    if (ccharp tsbp = argv[1]) {
 		ccharp tsep = argv[1] + lenstr(argv[1]) ;
@@ -119,8 +121,8 @@ int main(int argc,con mainv argv,con mainv) {
 		            } /* end if (search) */
 		        } /* end block */
 		        {
-		    	    boyer_moore_searcher<ccharp> pat(ssbp,ssep) ;
-		    	    boyer_moore_searcher 
+		    	    searcher_boyer_moore<ccharp> pat(ssbp,ssep) ;
+		    	    searcher_boyer_moore 
 					gitpat(strgit.begin(),strgit.end()) ;
 			    (void) gitpat ;
 			    if (cauto ite = search(tsbp,tsep,pat)) {
@@ -132,7 +134,7 @@ int main(int argc,con mainv argv,con mainv) {
 			    } /* end if (search) */
 		        } /* end block */
 			{
-			    cout << strgit << eol ;
+			    cout << '»' << strgit << '«' << eol ;
 			}
 		    } /* end for */
 		} /* end if (args) */
