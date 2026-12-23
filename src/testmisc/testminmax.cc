@@ -53,6 +53,7 @@ cbool		f_debug		= CF_DEBUG ;
 
 int main(int argc,con mainv argv,con mainv envv) {
 	cint		n = (100*1024*1024) ;
+    	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
 	int		rs1 ;
 	int		valmin = INT_MAX ;
@@ -72,7 +73,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 
 	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	DEBUGCLOSE ;
-	return 0 ;
+	return ex ;
 } /* end subroutine (main) */
 
 
