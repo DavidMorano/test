@@ -53,8 +53,8 @@
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv envv) {
+    	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
-	int		ex = 0 ;
 	int		maxtry = MAXTRY ;
 	int		i, j ;
 	cchar		*cp ;
@@ -95,7 +95,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	debugclose() ;
 #endif
 
-	if (rs < 0) ex = 1 ;
+	if (rs < 0) ex = EXIT_FAILURE ;
 	return ex ;
 } /* end subroutine (main) */
 
