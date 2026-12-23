@@ -79,8 +79,8 @@ namespace {
 /* forward references */
 
 [[maybe_unused]]
-local int testplain	(int,con mainv) noex ;
-local int testcase	(int,con mainv,int) noex ;
+loc int testplain	(int,con mainv) noex ;
+loc int testcase	(int,con mainv,int) noex ;
 
 
 /* local variables */
@@ -94,7 +94,7 @@ subpair		subs[] = {
 constexpr cpcchar	cases[] = {
     	"case-base",
 	"case-inse",
-	"cast-fold",
+	"cast-fold"
 } ; /* end array */
 
 cbool		f_debug		= CF_DEBUG ;
@@ -113,11 +113,10 @@ int main(int argc,con mainv argv,con mainv envv) {
 	        DEBPRINTF("ent\n") ;
 	    }
 	} /* end if (getenv) */
-	fprintf(stderr,"ent rs=%d\n",rs) ;
 	if (argc > 1) {
 	    for (int i = 0 ; (rs >= 0) && (i < nelem(subs)) ; i += 1) {
+		printf("type=%s\n",cases[i]) ;
 	        rs = testcase(argc,argv,i) ;
-	fprintf(stderr,"test %d rs=%d\n",i,rs) ;
 	    } /* end for */
 	} /* end if (arguments) */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
@@ -164,7 +163,7 @@ local int testcase(int argc,con mainv argv,int si) noex {
         } /* end if */
 	DEBPRINTF("ret %d rs=%d\n",si,rs) ;
 	return rs ;
-} /* end subroutine (testplain) */
+} /* end subroutine (testcase) */
 
 local int testplain(int argc,con mainv argv) noex {
     	int		rs = SR_OK ;
