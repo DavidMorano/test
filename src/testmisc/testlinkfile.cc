@@ -39,8 +39,8 @@ using std::cout ;			/* variable */
 using std::cerr ;			/* variable */
 
 int main(int argc,con mainv argv,con mainv) {
-    	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+    	int		rs = SR_OK ;
 	cchar		*pn = "testlinkfile" ;
 	if (argc > 2) {
 	    rs = SR_INVALID ;
