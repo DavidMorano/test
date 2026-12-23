@@ -57,9 +57,9 @@
 
 int main(int,con mainv,con mainv) {
     	cnullptr	np{} ;
+	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
 	int		rs1 ;
-	int		ex = EXIT_SUCCESS ;
 	if (rs >= 0) {
 	    const int i = 1 ;
 	    const int *p{} ;
