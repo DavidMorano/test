@@ -77,8 +77,8 @@ cbool		f_case		= true ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	if (argc > 1) {
 	    if (rs >= 0) {
 		rs = testplain(argc,argv) ;
