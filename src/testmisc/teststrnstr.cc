@@ -108,8 +108,8 @@ cbool		f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	if (argc > 1) {
 	    if (ccharp tstr = argv[1]) {
 		charp rp{} ;
