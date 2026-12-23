@@ -43,8 +43,8 @@ cint		n = REALNAMELEN ;
 /* exported subroutines */
 
 int main(int argc,con mainv,con mainv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	{
 	    char rbuf[n + 1] = {} ;
 	    char *rp ;
