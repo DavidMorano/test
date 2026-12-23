@@ -119,6 +119,7 @@ local int	printlist(ourlist &,cchar *) ;
 /* exported subroutines */
 
 int main(int argc,con mainv,con mainv envv) {
+    	int		ex = EXIT_SUCCESS ;
 #if	(CF_DEBUG || CF_DEBUG) && CF_DEBUGMALL
 	uint		mo_start ;
 #endif
@@ -272,9 +273,9 @@ int main(int argc,con mainv,con mainv envv) {
 #endif /* CF_DEBUGMALL */
 
 #if	CF_DEBUG
-	debugclose() ;
+	DEBUGCLOSE ;
 #endif
-	return 0 ;
+	return ex  ;
 } /* end subroutine (main) */
 
 /* for memory allocation tracking */
