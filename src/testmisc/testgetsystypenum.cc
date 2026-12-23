@@ -38,7 +38,9 @@
 
 /* external subroutines */
 
-extern int	sfcookkey(cchar *,int,cchar **) ;
+extern "C" {
+    extern int	sfcookkey(cchar *,int,cchar **) noex ;
+} /* end extern (C) */
 
 
 /* exported variables */
@@ -48,6 +50,7 @@ extern int	sfcookkey(cchar *,int,cchar **) ;
 
 int main(argc,con mainv argv,con mainv envv) {
 	UTSNAME		u ;
+    	int		ex = EXIT_SUCCESS ;
 #if	CF_DEBUG && CF_DEBUGMALL
 	uint	mo_start = 0 ;
 #endif
@@ -96,7 +99,7 @@ int main(argc,con mainv argv,con mainv envv) {
 	debugclose() ;
 #endif
 
-	return 0 ;
+	return ex ;
 } /* end subroutine (main) */
 
 
