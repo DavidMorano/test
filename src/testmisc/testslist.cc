@@ -34,22 +34,22 @@
 #include	<cstddef>		/* CSTD */
 #include	<cstdlib>		/* CSTD */
 #include	<cstring>		/* CSTD */
-#include	<new>
-#include	<initializer_list>
-#include	<utility>
-#include	<functional>
-#include	<algorithm>
-#include	<list>
-#include	<vector>
-#include	<string>
-#include	<fstream>
-#include	<iostream>
-#include	<iomanip>
+#include	<new>			/* C++STD */
+#include	<initializer_list>	/* C++STD */
+#include	<utility>		/* C++STD */
+#include	<functional>		/* C++STD */
+#include	<algorithm>		/* C++STD */
+#include	<list>			/* C++STD */
+#include	<vector>		/* C++STD */
+#include	<string>		/* C++STD */
+#include	<fstream>		/* C++STD */
+#include	<iostream>		/* C++STD */
+#include	<iomanip>		/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<usyscalls.h>		/* LIBU */
-#include	<ctdec.h>
-#include	<strwcpy.h>
+#include	<ctdec.h>		/* LIBUC */
+#include	<strwcpy.h>		/* LIBUC */
 #include	<localmisc.h>		/* LIBU */
 #include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 
@@ -178,6 +178,7 @@ local int	printlist(slist<int> &,cchar *) ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv) {
+    	int		ex = EXIT_SUCCESS ;
 
 #if	CF_DEBUG && CF_DEBUGMALL
 	uint		mo_start ;
@@ -278,9 +279,9 @@ int main(int argc,con mainv argv,con mainv) {
 #endif /* CF_DEBUGMALL */
 
 #if	CF_DEBUG
-	debugclose() ;
+	DEBUGCLOSE ;
 #endif
-	return 0 ;
+	return ex ;
 } /* end subroutine (main) */
 
 /* for memory allocation tracking */
