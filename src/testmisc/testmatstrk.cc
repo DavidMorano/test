@@ -76,8 +76,8 @@ cint		maxcol		= (COLUMNS - 20) ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv envv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	if (argc > 1) {
 	    for (int ai = 1 ; ai < argc ; ai += 1) {
 		ccharp sstr = argv[ai] ;
