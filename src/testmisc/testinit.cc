@@ -52,8 +52,8 @@ extern "C" {
 int main(int argc,con mainv argv,con mainv) {
 	static cint	srs = mkterms() ;
 	static cchar	*under = getenv("_") ;
+	int		ex = EXIT_SUCCESS ;
 	int		rs ;
-	int		ex = 0 ;
 	if ((rs = srs) >= 0) {
 	    if ((argc > 0) && argv[0]) {
 		cout << "argz=" << argv[0] << eol ;
@@ -71,7 +71,7 @@ int main(int argc,con mainv argv,con mainv) {
 		}
 	    } /* end block */
 	} /* end if */
-	if (rs < 0) ex = 1 ;
+	if (rs < 0) ex = EXIT_FAILURE ;
 	return ex ;
 } /* end subroutine (main) */
 
