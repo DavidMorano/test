@@ -66,6 +66,7 @@ cbool		f_debug		= CF_DEBUG ;
 /* exported subroutines */
 
 int main(int argc,con mainv argv,con mainv envv) {
+    	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
 	int		rs1 ;
 	if (cchar *cp = getourenv(envv,VARDFN)) {
@@ -78,7 +79,7 @@ int main(int argc,con mainv argv,con mainv envv) {
 	} /* end if (ok) */
 	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	DEBUGCLOSE ;
-	return 0 ;
+	return ex ;
 } /* end subroutine (main) */
 
 
