@@ -38,8 +38,8 @@ import libutil ;			/* |lenstr(3u)| */
 /* exported subroutines */
 
 int main(int argc,con mainv,con mainv) {
-	int		rs = SR_OK ;
 	int		ex = EXIT_SUCCESS ;
+	int		rs = SR_OK ;
 	{
 	    int		i = 0 ;
 	    int		rc ;
