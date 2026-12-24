@@ -51,14 +51,14 @@ LIBS += -luo -lu -lf
 
 OBJ0= testfsdirs_main.o
 OBJ1= fsdirs.o
-OBJ2=
+OBJ2= fifostr.o
 OBJ3=
 OBJ4= 
 OBJ5=
 OBJ6=
 OBJ7=
 
-OBJA= obj0.o obj1.o
+OBJA= obj0.o obj1.o obj2.o
 OBJB= obj4.o obj5.o obj6.o obj7.o
 
 OBJ= $(OBJA)
@@ -193,6 +193,7 @@ objb.o:			$(OBJB)
 testfsdirs_main.o:	testfsdirs_main.cc 			$(INCS) 
 
 fsdirs.o:		fsdirs.cc	fsdirs.h
+fifostr.o:		fifostr.cc	fifostr.h
 
 fsdir.o:		fsdir.dir
 fsdir.dir:
