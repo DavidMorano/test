@@ -49,6 +49,7 @@
 import libutil ;			/* |lenstr(3u)| */
 import deb ;				/* debugging */
 
+#define	VARDFN		"TESTFSDIRS_DFN"
 
 #ifndef	CF_DEBUG
 #define	CF_DEBUG	1		/* debugging */
@@ -64,33 +65,50 @@ local int dirlist(cchar *name) noex {
 	cnothrow	nt{} ;
     	int		rs = SR_INVALID ;
 	int		rs1 ;
-	if (name[0]) {
+	DEBPRINTF("ent name=%s\n",name) ;
+	if (name[0]) ylikely {
 	    rs = SR_NOMEM ;
 	    if (char *nbuf = new(nt) char[nlen + 1]) {
 	        if (fsdirs dir ; (rs = dir.open(name)) >= 0) {
 		    for (ustat sb ; (rs = dir.read(&sb,nbuf,nlen)) > 0 ; ) {
+			DEBPRINTF("read rs=%d nbuf=%s\n",rs,nbuf) ;
 			cout << name << '/' << nbuf << eol ;
-		    } /* end while */
+		    } /* end for */
+		    DEBPRINTF("for-aft rs=%d\n",rs) ;
 		    rs1 = dir.close ;
 		    if (rs >= 0) rs = rs1 ;
+		    DEBPRINTF("fsdirs_close() rs=%d\n",rs) ;
 	        } /* end if (fsdirs) */
+		DEBPRINTF("delete-bef\n") ;
 	        delete [] nbuf ;
+		DEBPRINTF("delete-aft\n") ;
 	    } /* end if (m-a-f) */
 	} /* end if (valid) */
+	DEBPRINTF("ret rs=%d\n",rs) ;
 	return rs ;
 } /* end subroutine (dirlist) */
 
-int main(int argc,con mainv argv,con mainv) {
+int main(int argc,con mainv argv,con mainv envv) {
     	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
-	for (int ai = 1 ; (rs >= 0) && (ai < argc) ; ai += 1) {
-	    if (cchar *dirname = argv[ai] ; dirname[0]) {
-		rs = dirlist(dirname) ;
-	    } /* end */
-	} /* end for */
+	if (ccharp dfn = getourenv(envv,VARDFN)) {
+	    if ((rs = DEBOPEN(dfn)) >= 0) {
+		DEBPRINTF("ent rs=%d\n",rs) ;
+	    }
+	} /* end if (debugging) */
+	if ((rs >= 0) && (argc > 1)) {
+	    for (int ai = 1 ; (rs >= 0) && (ai < argc) ; ai += 1) {
+	        if (cchar *dn= argv[ai] ; dn[0]) {
+		    rs = dirlist(dn) ;
+	        } /* end */
+	    } /* end for */
+	    DEBPRINTF("for-aft rs=%d\n",rs) ;
+	} /* end if (arguments) */
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
 	    ex = EXIT_FAILURE ;
 	} /* end if (error) */
+	DEBPRINTF("ret ex=%d rs=%d\n",ex,rs) ;
+	DEBCLOSE ;
 	return ex ;
 } /* end subroutine (main) */
 
