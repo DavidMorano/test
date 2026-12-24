@@ -1,22 +1,19 @@
-/* main */
+/* testfifostr_main SUPPORT */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
 
 /* program to test the FIFOSTR object */
 /* version %I% last-modified %G% */
 
-
-#define	CF_DEBUGS	0		/* non-switchable debug print-outs */
 #define	CF_DEBUG	1		/* switchable at invocation */
 #define	CF_GETEXECNAME	1		/* use 'getexecname(3c)' */
 #define	CF_FIFOSTR	1		/* use FIFOSTR */
 #define	CF_ASCII	1		/* use only ASCII characters */
 
-
 /* revision history:
 
 	= 1999-03-01, David A­D­ Morano
-
 	This was adopted from previous code.
-
 
 */
 
@@ -25,36 +22,35 @@
 /******************************************************************************
 
 	Synopsis:
-
 	$ testfifostr.x
-
 
 *****************************************************************************/
 
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<sys/types.h>		/* POSIX® */
+#include	<sys/param.h>		/* POSIX® */
+#include	<sys/stat.h>		/* POSIX® */
+#include	<unistd.h>		/* POSIX® */
+#include	<fcntl.h>		/* POSIX® */
+#include	<ctime>			/* CSTD */
+#include	<climits>		/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstring>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<baops.h>		/* LIBU */
+#include	<vecstr.h>		/* LIBUC */
+#include	<fifostr.h>		/* LIBUC */
+#include	<randomvar.h>		/* LIBUC */
+#include	<exitcodes.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+#include	<bfile.h>		/* LIBB */
 
-#include	<sys/types.h>
-#include	<sys/param.h>
-#include	<sys/stat.h>
-#include	<climits>
-#include	<unistd.h>
-#include	<fcntl.h>
-#include	<ctime>
-#include	<cstdlib>
-#include	<cstring>
-#include	<ctype.h>
+#pragma		GCC dependency		"mod/libutil.ccm"
 
-#include	<usystem.h>
-#include	<bfile.h>
-#include	<baops.h>
-#include	<vecstr.h>
-#include	<fifostr.h>
-#include	<randomvar.h>
-#include	<exitcodes.h>
-#include	<localmisc.h>
-
-#include	"config.h"
-#include	"defs.h"
-
+import libutil ;			/* |lenstr(3u)| */
 
 /* local defines */
 
@@ -75,15 +71,9 @@
 
 /* external subroutines */
 
-extern int	sncpy3(char *,int,cchar *,cchar *,cchar *) ;
-extern int	mkpath2(char *,cchar *,cchar *) ;
-extern int	mkpath3(char *,cchar *,cchar *,cchar *) ;
-extern int	matstr(cchar **,cchar *,int) ;
-extern int	matpstr(cchar **,int,cchar *,int) ;
-extern int	cfdeci(cchar *,int,int *) ;
-
-extern int	printhelp(bfile *,cchar *,cchar *,cchar *) ;
-
+extern "C" {
+    extern int	printhelp(bfile *,cchar *,cchar *,cchar *) noex ;
+} /* end extern (C) */
 
 
 /* external variables */
@@ -95,11 +85,11 @@ struct getrchar {
 	RANDOMVAR	*rp ;
 	uint		v ;
 	int		i ;
-} ;
+} ; /* end struct */
 
 struct listentry {
 	char	*name ;
-} ;
+} ; /* end struct */
 
 
 /* forward references */
@@ -112,16 +102,6 @@ local int	getrchar_free(struct getrchar *) ;
 
 /* local variables */
 
-static cchar *argopts[] = {
-	    "ROOT",
-	    "VERSION",
-	    "VERBOSE",
-	    "HELP",
-	    "af",
-	    "of",
-	    NULL
-} ;
-
 enum argopts {
 	argopt_root,
 	argopt_version,
@@ -130,28 +110,30 @@ enum argopts {
 	argopt_af,
 	argopt_of,
 	argopt_overlast
-} ;
+} ; /* end enum */
+
+constexpr cpcchar	argopts[] = {
+	    "ROOT",
+	    "VERSION",
+	    "VERBOSE",
+	    "HELP",
+	    "af",
+	    "of",
+	    nullptr
+} ; /* end array */
 
 
+/* exported variables */
 
 
+/* exported subroutines */
 
-
-
-int main(argc,argv,envv)
-int	argc ;
-char	*argv[] ;
-char	*envv[] ;
-{
-	struct proginfo	pi, *pip = &pi ;
-
-	struct listentry	le, *lp ;
-
-	RANDOMVAR	rv ;
-
+int main(int argc,con mainv argv,con mainv envv) {
+	PI		pi, *pip = &pi ;
+	listentry	le, *lp ;
+	randomvar	rv ;
 	bfile		errfile ;
 	bfile		outfile, *ofp = &outfile ;
-
 	int	argr, argl, aol, akl, avl, kwi ;
 	int	ai, ai_max, ai_pos ;
 	int	argvalue = -1 ;
@@ -170,17 +152,18 @@ char	*envv[] ;
 	char	buf[BUFLEN + 1], *bp ;
 	char	nodename[NODENAMELEN + 1] ;
 	char	domainname[MAXHOSTNAMELEN + 1] ;
-	const  char	*pr = NULL ;
-	cchar	*afname = NULL ;
-	cchar	*ofname = NULL ;
+	const  char	*pr = nullptr ;
+	cchar	*afname = nullptr ;
+	cchar	*ofname = nullptr ;
 	cchar	*sp, *cp, *cp2 ;
 
-#if	CF_DEBUGS || CF_DEBUG
+#if	CF_DEBUG
 	if (rs >= 0) {
 	    pip->efp = &errfile ;
 	    pip->f.errfile = TRUE ;
 	    bcontrol(&errfile,BC_LINEBUF,0) ;
 	}
+#endif
 
 /* initialize */
 
@@ -189,8 +172,9 @@ char	*envv[] ;
 /* start parsing the arguments */
 
 	rs = SR_OK ;
-	for (ai = 0 ; ai < MAXARGGROUPS ; ai += 1)
+	for (ai = 0 ; ai < MAXARGGROUPS ; ai += 1) {
 	    argpresent[ai] = 0 ;
+	}
 
 	ai = 0 ;
 	ai_max = 0 ;
@@ -222,7 +206,7 @@ char	*envv[] ;
 	            aol = argl - 1 ;
 	            akp = aop ;
 	            f_optequal = FALSE ;
-	            if ((avp = strchr(aop,'=')) != NULL) {
+	            if ((avp = strchr(aop,'=')) != nullptr) {
 
 	                akl = avp - aop ;
 	                avp += 1 ;
@@ -464,32 +448,32 @@ char	*envv[] ;
 
 /* get the program root */
 
-	if (pr == NULL) {
+	if (pr == nullptr) {
 
 	    pr = getenv(VARPROGRAMROOT1) ;
 
-	    if (pr == NULL)
+	    if (pr == nullptr)
 	        pr = getenv(VARPROGRAMROOT2) ;
 
-	    if (pr == NULL)
+	    if (pr == nullptr)
 	        pr = getenv(VARPROGRAMROOT3) ;
 
 /* try to see if a path was given at invocation */
 
-	    if ((pr == NULL) && (pip->progdname != NULL))
+	    if ((pr == nullptr) && (pip->progdname != nullptr))
 	        proginfo_rootprogdname(pip) ;
 
 /* do the special thing */
 
 #if	CF_GETEXECNAME && defined(OSNAME_SunOS) && (OSNAME_SunOS > 0)
-	    if ((pr == NULL) && (pip->pr == NULL)) {
+	    if ((pr == nullptr) && (pip->pr == nullptr)) {
 
 	        cchar	*pp ;
 
 
 	        pp = getexecname() ;
 
-	        if (pp != NULL)
+	        if (pp != nullptr)
 	            proginfo_execname(pip,pp) ;
 
 	    }
@@ -497,9 +481,9 @@ char	*envv[] ;
 
 	} /* end if (getting a program root) */
 
-	if (pip->pr == NULL) {
+	if (pip->pr == nullptr) {
 
-	    if (pr == NULL)
+	    if (pr == nullptr)
 	        pr = PROGRAMROOT ;
 
 	    proginfo_setprogroot(pip,pr,-1) ;
@@ -535,15 +519,15 @@ char	*envv[] ;
 
 /* some initialization */
 
-	if (pip->tmpdname == NULL)
+	if (pip->tmpdname == nullptr)
 	    pip->tmpdname = getenv(VARTMPDNAME) ;
 
-	if (pip->tmpdname == NULL)
+	if (pip->tmpdname == nullptr)
 	    pip->tmpdname = TMPDNAME ;
 
 /* open the output file */
 
-	if (ofname != NULL)
+	if (ofname != nullptr)
 	    rs = bopen(ofp,ofname,"wct",0666) ;
 
 	else
@@ -648,28 +632,16 @@ char	*envv[] ;
 
 #if	CF_FIFOSTR
 	{
-		FIFOSTR_CUR	cur ;
-
-
-		fifostr_curbegin(&fs,&cur) ;
-
+		fifostr_cur	cur ;
+		fifostr_curbeg(&fs,&cur) ;
 	    for (j = 0 ; j < 10 ; j += 1) {
-
 	        rs1 = fifostr_curenum(&fs,&cur,strbuf,BUFLEN) ;
-
 		len = rs1 ;
-		if (rs1 < 0)
-			break ;
-
+		if (rs1 < 0) break ;
 		rs = bprintf(ofp,"%t\n",strbuf,len) ;
-
-		if (rs < 0)
-		    break ;
-
+		if (rs < 0) break ;
 	    } /* end for */
-
 		fifostr_curend(&fs,&cur) ;
-
 	} /* end block */
 #endif /* CF_FIFOSTR */
 
@@ -723,7 +695,7 @@ usage:
 /* print out some help */
 help:
 	ex = EX_INFO ;
-	printhelp(NULL,pip->pr,pip->searchname,HELPFNAME) ;
+	printhelp(nullptr,pip->pr,pip->searchname,HELPFNAME) ;
 
 	goto retearly ;
 
@@ -749,32 +721,20 @@ badret:
 	bclose(pip->efp) ;
 
 	goto retearly ;
-}
-/* end subroutine (main) */
+} /* end subroutine (main) */
 
 
+/* local subroutines */
 
-/* LOCAL SUBROUTINES */
-
-
-
-local int usage(pip)
-struct proginfo	*pip ;
-{
+local int usage(PI *pip) noex {
 	int	rs ;
-	int	wlen ;
-
-
-	wlen = 0 ;
+	int	wlen = 0 ;
 	rs = bprintf(pip->efp,
 	    "%s: USAGE> %s \n",
 	    pip->progname,pip->progname) ;
-
 	wlen += rs ;
 	return (rs >= 0) ? wlen : rs ;
-}
-/* end subroutine (usage) */
-
+} /* end subroutine (usage) */
 
 /* get a random character object */
 local int getrchar_init(op,rp)
@@ -787,15 +747,14 @@ RANDOMVAR	*rp ;
 
 	op->rp = rp ;
 	return 0 ;
-}
+} /* end subroutine */
 
 local int getrchar_char(op)
 struct getrchar	*op ;
 {
 	uint	c ;
 
-
-#if	CF_DEBUGS
+#if	CF_DEBUG
 	debugprintf("main/getrchar: rp(%p)\n",
 	    op->rp) ;
 #endif
@@ -820,7 +779,7 @@ again:
 #endif /* CF_ASCII */
 
 	return c ;
-}
+} /* end subroutine */
 
 local int getrchar_free(op)
 struct getrchar	*op ;
@@ -828,7 +787,6 @@ struct getrchar	*op ;
 
 
 	return 0 ;
-}
-
+} /* end subroutine */
 
 
