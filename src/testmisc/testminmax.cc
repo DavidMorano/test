@@ -31,11 +31,16 @@
 #include	<libdebug.h>		/* LIBDEBUG |DEBUGPRINTF(3debug)| */
 
 
+/* local defines */
+
 #ifndef	CF_DEBUG
 #define	CF_DEBUG	0		/* debugging */
 #endif
 
 #define	VARDFN	"TESTMINMAX_DFN"
+
+
+/* local namespaces */
 
 using std::min ;			/* subroutine */
 using std::max ;			/* subroutine */
@@ -58,19 +63,16 @@ int main(int argc,con mainv argv,con mainv envv) {
 	int		rs1 ;
 	int		valmin = INT_MAX ;
 	int		valmax = 0 ;
-
 	if (cchar *cp = getourenv(envv,VARDFN)) {
 	    rs = DEBUGOPEN(cp) ;
 	    DEBUGPRINTF("starting DFD=%d\n",rs) ;
 	}
-
 	for (int i = 0 ; i < n ; i += 1) {
 	    int v = random() ;
 	    valmin = min(valmin,v) ;
 	    valmax = max(valmax,v) ;
 	} /* end for */
 	printf("min=%d max=%d\n",valmin,valmax) ;
-
 	DEBUGPRINTF("ret rs=%d\n",rs) ;
 	DEBUGCLOSE ;
 	return ex ;
