@@ -60,7 +60,7 @@ constexpr cmdpair	pairs[] = {
 	{ _SC_TZABBR_MAX,	"TZABBRMAX"	},
 	{ _SC_ZONEINFO_MAX,	"ZONEINFOMAX"	},
 	{ _SC_UTMPENT_SIZE_MAX,	"UTMPENTMAX"	},
-	{ _SC_HOSTNAME_MAX,	"MAXHOSYNAME"	}
+	{ _SC_HOSTNAME_MAX,	"MAXHOSTNAME"	}
 } ; /* end array */
 
 static bufsizevar	maxlinelen(bufsize_ml) ;
