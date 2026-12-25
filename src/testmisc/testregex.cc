@@ -32,13 +32,18 @@
 #include	<regex>			/* C++STD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
+#include	<deb.hh>		/* LIBU */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
 import libutil ;			/* |lenstr(3u)| */
+import deb ;				/* debugging */
 
 /* local defines */
+
+#define	VARDFN		"TESTREGEX_DFN"
 
 #ifndef	CF_DEBUG
 #define	CF_DEBUG	0		/* debugging */
@@ -47,7 +52,7 @@ import libutil ;			/* |lenstr(3u)| */
 
 /* local namespaces */
 
-using std::regex ;
+using std::regex ;			/* type */
 
 
 /* local typedefs */
@@ -75,10 +80,15 @@ cbool		f_debug		= CF_DEBUG ;
 
 /* exported subroutines */
 
-int main(int argc,con mainv argv,con mainv) {
+int main(int argc,con mainv argv,con mainv envv) {
 	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
-	if (argc > 1) {
+	if (ccp dfn = getourenv(envv,VARDFN)) {
+	    if ((rs = DEBOPEN(dfn)) >= 0) {
+		DEBPRINTF("ent\n") ;
+	    }
+	} /* end if (debugging) */
+	if ((rs >= 0) && (argc > 1)) {
 	    if (ccharp tstr = argv[1]) {
 		charp rp{} ;
 		printf("tstr=%s\n",tstr) ;
@@ -113,6 +123,8 @@ int main(int argc,con mainv argv,con mainv) {
 	if ((ex == EXIT_SUCCESS) && (rs < 0)) {
 	    ex = EXIT_FAILURE ;
 	} /* end if (error) */
+	DEBPRINTF("ret ex=%d rs=%d\n",ex,rs) ;
+	DEBCLOSE ;
 	return ex ;
 } /* end subroutine (main) */
 
