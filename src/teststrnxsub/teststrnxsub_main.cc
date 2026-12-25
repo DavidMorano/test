@@ -92,9 +92,9 @@ subpair		subs[] = {
 } ; /* end arrau */
 
 constexpr cpcchar	cases[] = {
-    	"case-base",
-	"case-inse",
-	"cast-fold"
+    	"base",
+	"inse",
+	"fold"
 } ; /* end array */
 
 cbool		f_debug		= CF_DEBUG ;
