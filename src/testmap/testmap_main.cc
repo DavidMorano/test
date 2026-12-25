@@ -1,5 +1,6 @@
-/* main SUPPORT (testmap) */
+/* testmap_main SUPPORT (testmap) */
 /* lang=C++20 */
+/* charset=ISO8859-1 */
 
 /* program to read a shared memory mapped file */
 /* version %I% last-modified %G% */
@@ -12,19 +13,20 @@
 	This subroutine was originally written.
 
 	= 2001-09-06, David A­D­ Morano
-	It always amazes me how many years go by (since 1988 !)
+	It always amazes me how many years go by (since 1988!)
 	before I do anything again with some things.  This was taken
 	from the TESTMAP2 testing program but it is almost entirely
 	rewritten to do more interactive tests of memory mapping
 	and file locking.  It kills me that I have spent so much
-	of my life coding and have nothing to show for it !!
+	of my life coding and have nothing to show for it!
 
 */
 
-/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+/* Copyright © 1988,2001 David A­D­ Morano.  All rights reserved. */
 
 /************************************************************************
 
+  	Description:
 	This subroutine is the major part of a program that tests
 	file mapping concepts.
 
@@ -35,23 +37,25 @@
 #include	<sys/mman.h>
 #include	<unistd.h>
 #include	<fcntl.h>
-#include	<termios.h>
-#include	<ctime>
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>
+#include	<ctime>			/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
 #include	<field.h>
 #include	<strtime.h>		/* LIBUC */
-#include	<exitcodes.h>
-#include	<localmisc.h>
-#include	<bfile.h>
+#include	<exitcodes.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+#include	<bfile.h>		/* LIBB */
 
-#include	"config.h"
-#include	"defs.h"
+#include	"testmap_config.h"
 
 
 /* local defines */
+
+#ifndef	PI
+#define	PI		proginfo
+#endif
 
 #ifndef	LINEBUF
 #define	LINELEN		100
@@ -63,11 +67,6 @@
 
 
 /* external subroutines */
-
-extern int	cfdeci(cchar *,int,int *) ;
-
-extern char	*strwcpy(char *,cchar *,int) ;
-extern char	*strbasename(char *) ;
 
 
 /* external variables */
@@ -95,18 +94,18 @@ local int		f_signal ;
 
 /* local variables */
 
-static constexpr cpcchar	cmds[] = {
+#define	CMD_READ	0
+#define	CMD_READLOCK	1
+#define	CMD_READSYNC	2
+#define	CMD_UPDATE	3
+
+constexpr cpcchar	cmds[] = {
 	    "read",
 	    "readlock",
 	    "readsync",
 	    "update",
 	    NULL
-} ;
-
-#define	CMD_READ	0
-#define	CMD_READLOCK	1
-#define	CMD_READSYNC	2
-#define	CMD_UPDATE	3
+} ; /* end array */
 
 
 /* exported variables */
@@ -134,7 +133,7 @@ int main(int argc,mainv argv,mainv) {
 	int	i, j ;
 	int	fd = -1 ;
 	int	f_msync ;
-	int	fd_debug ;
+	int	fd_debug = -1 ;
 
 	char	*progname ;
 	char	linebuf[LINELEN + 1] ;
@@ -205,19 +204,14 @@ int main(int argc,mainv argv,mainv) {
 	u_time(&daytime) ;
 
 	if (argc > 2) {
-
 	    int	*ip = (int *) buf ;
-
-
 	    ip[0] = (int) daytime ;
 	    ip[1] = 0 ;
-
 	} /* end if (initialization) */
-
 
 /* do the loops */
 
-	while (TRUE) {
+	while (true) {
 
 	    bprintf(ofp,"> ") ;
 
@@ -300,25 +294,15 @@ ret0:
 badret:
 	ex = EX_DATAERR ;
 	goto earlyret ;
-}
-/* end subroutine (main) */
+} /* end subroutine (main) */
 
+local void int_alarm(int sig) noex {
+	f_alarm = true ;
+} /* end subroutine */
 
-local void int_alarm(sig)
-int	sig ;
-{
-
-	f_alarm = TRUE ;
-}
-
-
-local void int_signal(sig)
-int	sig ;
-{
-
-	f_signal = TRUE ;
-}
-
+local void int_signal(int sig) noex {
+	f_signal = true ;
+} /* end subroutine */
 
 local int cmd_read(pip,fd,buf,ofp)
 struct proginfo	*pip ;
