@@ -25,13 +25,15 @@
 *******************************************************************************/
 
 #include	<envstandards.h>	/* ordered first to configure */
-#include	<cstddef>		/* |nullptr_t| */
-#include	<cstdlib>		/* |getenv(3c)| */
-#include	<cstdio>
-#include	<iostream>
-#include	<clanguage.h>
-#include	<usysbase.h>
-#include	<localmisc.h>
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<cstdio>		/* CSTD */
+#include	<iostream>		/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+
+/* local defines */
 
 #ifndef	CF_MULTI
 #define	CF_MULTI	0
@@ -39,11 +41,22 @@
 
 using namespace std ;
 
+cchar		str[]	  = "Hello world!" ;
+
+local int putstr() noex ;
+
+
+/* exported variables */
+
+
+/* exported subroutines */
+
 int main(int,con mainv,con mainv) {
 	cint	cha = 'À' ;
 #if	CF_MULTI
 	cint	multi = 'abcd' ;
 #endif
+	putstr() ;
 	printf("%d\n",cha) ;
 	printf("%c\n",char(cha)) ;
 	for (int j = 0 ; j < 10 ; j += 1) {
@@ -54,5 +67,16 @@ int main(int,con mainv,con mainv) {
 	(void) multi ;
 #endif
 } /* end subroutine (main) */
+
+
+/* local subroutines */
+
+local int putstr() noex {
+	for (cauto e : str) {
+	    cout << e ;
+	} /* end for */
+	cout << eol ;
+	return SR_OK ;
+} /* end subroutine (putstr) */
 
 
