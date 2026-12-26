@@ -19,7 +19,7 @@
 /*****************************************************************************
 
   	Description:
-	Test some c-string function.
+	Test some c-string function (|strchr(3c)|).
 
 *****************************************************************************/
 
@@ -30,17 +30,25 @@
 #include	<cstring>		/* CSTD |strchr(3c)| */
 #include	<clanguage.h>		/* LIBU */
 #include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 
 int main(int,con mainv,con mainv) {
-	cint	sch = MKCHAR('­') ;
-	int	n = 0 ;
-	cchar	*sp = "this­that­other" ;
-	for (cchar *tp ; (tp = strchr(sp,sch)) != nullptr ; ) {
+    	cnullptr	np{} ;
+	cint		sch = MKCHAR('­') ;
+	int		n = 0 ;
+	cchar		*sp = "this­that­other" ;
+	for (cchar *tp ; (tp = strchr(sp,sch)) != np ; sp = (tp + 1)) {
 	    n += 1 ;
-	    sp = (tp + 1) ;
+	    if (strnul ps(sp,intconv(tp - sp)) ; ps.fok) {
+		printf("cs=%s ",ccp(ps)) ;
+	    }
 	} /* end for */
+	if (sp[0]) {
+	    n += 1 ;
+	    printf("cs=%s ",sp) ;
+	} /* end if */
 	printf("n=%u\n",n) ;
 } /* end subroutine (main) */
 
