@@ -32,6 +32,7 @@
 #include	<usysbase.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<strxsub.h>		/* LIBUC */
+#include	<strnxsub.h>		/* LIBUC */
 
 #pragma		GCC dependency		"mod/libutil.ccm"
 
@@ -126,20 +127,21 @@ local int testplain(int argc,con mainv argv) noex {
 local int testcase(int argc,con mainv argv) noex {
     	int		rs = SR_OK ;
 	if (ccharp tstr = argv[1]) {
+	    cint  tlen = lenstr(argv[1]) ;
 	    charp rp{} ;
 	    printf("tstr=%s\n",tstr) ;
 	    for (int ai = 2 ; ai < argc ; ai += 1) {
 		ccharp sstr = argv[ai] ;
 		printf("sstr=%s\n",sstr) ;
 		{
-		    if ((rp = strosub(tstr,sstr))) {
+		    if ((rp = strnosubfc(tstr,tlen,sstr))) {
 		        printf("for mat rp=%s\n",rp) ;
 		    } else {
 		        printf("for mat-no\n") ;
 		    } /* end if (strxsub) */
 		} /* end block */
 		{
-		    if ((rp = strrsub(tstr,sstr))) {
+		    if ((rp = strnrsubfc(tstr,tlen,sstr))) {
 		        printf("bac mat rp=%s\n",rp) ;
 		    } else {
 		        printf("bac mat-no\n") ;
