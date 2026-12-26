@@ -40,8 +40,6 @@ import libutil ;			/* |resumelife(3u)| */
 
 #define	VARDFN		"TESTOVERLOAD_DFN"
 
-#define	AN		4
-
 using std::min ;			/* subroutine */
 using std::max ;			/* subroutine */
 
@@ -68,16 +66,19 @@ cbool		f_debug		= CF_DEBUG ;
 int main(int argc,con mainv argv,con mainv envv) {
     	int		ex = EXIT_SUCCESS ;
 	int		rs = SR_OK ;
-	int		rs1 ;
+	(void) argc ;
+	(void) argv ;
+	(void) envv ;
 	if (cchar *cp = getourenv(envv,VARDFN)) {
-	    rs = DEBUGOPEN(cp) ;
-	    DEBUGPRINTF("starting DFD=%d\n",rs) ;
-	}
+	    if ((rs = DEBUGOPEN(cp)) >= 0) {
+	        DEBUGPRINTF("ent DFD=%d\n",rs) ;
+	    }
+	} /* end if (debugging) */
 	if (rs >= 0) {
 	    rs = proc(1) ;
 	    printf("rs=%d\n",rs) ;
 	} /* end if (ok) */
-	DEBUGPRINTF("ret rs=%d\n",rs) ;
+	DEBUGPRINTF("ret ex=%d rs=%d\n",ex,rs) ;
 	DEBUGCLOSE ;
 	return ex ;
 } /* end subroutine (main) */
