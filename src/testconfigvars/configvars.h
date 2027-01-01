@@ -83,7 +83,7 @@ EXTERNC_beg
 int configvars_open(configvars *,cchar *,vecobj *) noex ;
 int configvars_addfile(configvars *,cchar *,vecobj *) noex ;
 int configvars_check(configvars *,time_t) noex ;
-int configvars_curbegin(configvars *,configvars_cur *) noex ;
+int configvars_curbeg(configvars *,configvars_cur *) noex ;
 int configvars_curend(configvars *,configvars_cur *) noex ;
 int configvars_fetch(configvars *,cchar *,configvars_cur *,cchar **) noex ;
 int configvars_close(configvars *) noex ;
