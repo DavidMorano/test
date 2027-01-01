@@ -110,10 +110,10 @@ int main(int argc,con mainv argv,con mainv envv) {
 	int		ex = EXIT_SUCCESS ;
 	if (ccharp dfn = getourenv(envv,VARDFN)) {
 	    if (dfn[0] && ((rs = DEBOPEN(dfn)) >= 0)) {
-	        DEBPRINTF("ent\n") ;
+	        rs = DEBPRINTF("ent\n") ;
 	    }
-	} /* end if (getenv) */
-	if (argc > 1) {
+	} /* end if (debugging) */
+	if ((rs >= 0) && (argc > 1)) {
 	    for (int i = 0 ; (rs >= 0) && (i < nelem(subs)) ; i += 1) {
 		printf("type=%s\n",cases[i]) ;
 	        rs = testcase(argc,argv,i) ;
