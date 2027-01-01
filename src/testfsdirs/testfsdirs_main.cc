@@ -58,6 +58,11 @@ import deb ;				/* debugging */
 using libu::umem ;			/* variable */
 using std::cout ;			/* variable */
 
+constexpr cpcchar	prunes[] = {
+    	".git",
+	nullptr
+} ; /* end array (prunes) */
+
 cint		nlen		= MAXNAMELEN ;
 cbool		f_debug		= CF_DEBUG ;
 
@@ -70,10 +75,12 @@ local int dirlist(cchar *name) noex {
 	    rs = SR_NOMEM ;
 	    if (char *nbuf = new(nt) char[nlen + 1]) {
 	        if (fsdirs dir ; (rs = dir.open(name)) >= 0) {
-		    for (ustat sb ; (rs = dir.read(&sb,nbuf,nlen)) > 0 ; ) {
-			DEBPRINTF("read rs=%d nbuf=%s\n",rs,nbuf) ;
-			cout << name << '/' << nbuf << eol ;
-		    } /* end for */
+		    if ((rs = dir.prune(prunes)) >= 0) {
+		        for (ustat sb ; (rs = dir.read(&sb,nbuf,nlen)) > 0 ; ) {
+			    DEBPRINTF("read rs=%d nbuf=%s\n",rs,nbuf) ;
+			    cout << name << '/' << nbuf << eol ;
+		        } /* end for */
+		    } /* end if (prune) */
 		    DEBPRINTF("for-aft rs=%d\n",rs) ;
 		    rs1 = dir.close ;
 		    if (rs >= 0) rs = rs1 ;
